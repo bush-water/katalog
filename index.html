@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BUSH Katalog</title>
+<meta name="description" content="BUSH Water Resistant — suvli va elektr sushilkalar, vanna dugalari. Varaqlanadigan katalog.">
+<meta name="theme-color" content="#0d1838">
+<link rel="icon" href="img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261123a">
+</head>
+<body>
+
+<header class="bar">
+  <a class="brand" href="https://buy.bushwater.uz" target="_blank" rel="noopener"><img src="img/logo-light.webp" alt="BUSH Water Resistant"></a>
+  <!-- Boshqaruv panelda turadi — kitobga ekranning to'liq balandligi qolsin -->
+    <nav class="ctrl" aria-label="Sahifalar">
+    <button id="first" title="Muqova" aria-label="Muqova">&#8676;</button>
+    <button id="prev" title="Oldingi" aria-label="Oldingi sahifa">&#8592;</button>
+    <span id="counter" class="counter">1 / 1</span>
+    <button id="next" title="Keyingi" aria-label="Keyingi sahifa">&#8594;</button>
+    <button id="toc" title="Mundarija" aria-label="Mundarija">&#9776;</button>
+    <button id="fs" title="To'liq ekran" aria-label="To'liq ekran">&#x26F6;</button>
+    <button id="contact" title="Aloqa" aria-label="Aloqa">&#9742;</button>
+  </nav>
+</header>
+
+<!-- Aloqa oynasi: ☎ tugmasi yoki manzil oxiridagi #aloqa bilan ochiladi (39-sahifadagi QR shu oynani ochadi) -->
+<div class="cw" id="ct" hidden>
+  <div class="cw-card">
+    <button class="cw-x" id="ct-x" aria-label="Yopish">&#x2715;</button>
+    <img class="cw-logo" src="img/logo.webp" alt="BUSH Water Resistant">
+    <div class="kick">Aloqa</div>
+    <h2>Biz bilan <em>bog‘laning</em></h2>
+    <p>Kamerani QR-kodga qarating — barcha kontaktlarimiz ochiladi.</p>
+    <div class="qr cw-qr" id="ct-qr"></div>
+  </div>
+</div>
+
+<main class="stage">
+  <button class="side side-l" id="side-prev" aria-label="Oldingi sahifa">&#8592;</button>
+  <div class="book-wrap"><div id="book" class="book"></div></div>
+  <button class="side side-r" id="side-next" aria-label="Keyingi sahifa">&#8594;</button>
+</main>
+
+<script src="vendor/page-flip.browser.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="app.js?v=20261129n"></script>
+</body>
+</html>
