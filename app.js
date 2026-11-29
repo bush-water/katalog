@@ -401,8 +401,8 @@ let St = Reflect.get(globalThis, 'St');
 const pf = new St.PageFlip(book, {
   // A4 nisbati: 210 × 297 mm
   width: 420, height: 594, size: 'stretch',
-  minWidth: 260, maxWidth: 1000, minHeight: 368, maxHeight: 1414,
-  showCover: true, usePortrait: true, maxShadowOpacity: 0.45,
+  minWidth: 120, maxWidth: 1000, minHeight: 170, maxHeight: 1414,
+  showCover: true, usePortrait: false, maxShadowOpacity: 0.45, // telefonda ham ikki sahifali ochiq kitob
   mobileScrollSupport: false, flippingTime: 800, drawShadow: true,
   useMouseEvents: false, // sahifani bosib/sudrab varaqlash o'chiq — faqat ← → tugmalari (rang/o'lcham bosilganda varaqlanmasin)
 });
