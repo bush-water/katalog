@@ -357,6 +357,8 @@ body::after { background: rgba(247,196,31,.12); }
 .side { background: #fff; color: var(--navy); box-shadow: 0 6px 20px rgba(13,24,56,.15); border: 1px solid #e6e9f1; }
 .book { filter: drop-shadow(0 24px 30px rgba(13,24,56,.22)); }
 @media (max-width: 720px) { .ctrl { background: rgba(255,255,255,.95); box-shadow: 0 6px 20px rgba(13,24,56,.15); } }
+/* Telefonda: backdrop-filter fixed panelni bar ichiga qamab, uni logotip ustiga chiqarardi — o'rniga oq fon */
+@media (max-width: 640px) { .bar { backdrop-filter: none; background: #fff; } }
 /* Duga rasmi keng va oq — sarlavha ustiga tushmasin */
 .pg:has(.nx-stage.duga) .nx-title { font-size: 8cqw; }
 .pp-stage.nx-stage.duga { top: 34cqw; height: 34cqw; width: 46%; }
