@@ -89,7 +89,7 @@ const I = {
 const icon = (n) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
 const qr = (text, level = 'M') => { const q = qrcode(0, level); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); };
 // Rasmlar yangilanganda IMG_V ni o'zgartiring — brauzer eski nusxani ko'rsatmasin
-const IMG_V = '20261130y';
+const IMG_V = '20261130z';
 const img = (src, alt, cls = '') => `<img class="${cls}" src="img/${src}.webp?v=${IMG_V}" alt="${alt}" loading="lazy" draggable="false">`;
 
 // ---- Sahifa shablonlari ----
@@ -354,6 +354,7 @@ function back() {
     <div class="cv-frame"></div>
     <img class="bk-logo" src="img/logo.webp" alt="BUSH Water Resistant">
     <p class="bk-sl">Uy uchun ideal yechim!</p>
+    <div class="bk-qr"><div class="qr">${qr('https://yoqubjonovbilol7-rgb.github.io/aloqa/')}</div><b>Aloqa</b></div>
     <div class="bk-ph">${PHONES.join('<br>')}</div>`, 'cover back', true);
 }
 
