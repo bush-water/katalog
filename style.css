@@ -480,3 +480,4 @@ body::after { background: rgba(247,196,31,.12); }
 /* Sushilka ortidagi sun'iy yorug'lik dog'lari olib tashlandi — mahsulot haqiqiy suratdagidek ko'rinsin */
 .pp-stage.nx-stage, .pp-stage.duga { background: none; }
 .cv-glow, .cv-floor, .ad-gold-stage::before { display: none; }
+.ct-url { text-align: center; margin-top: 2cqw; font-weight: 600; color: var(--navy); }

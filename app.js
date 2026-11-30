@@ -20,7 +20,8 @@ const CONTACTS = [
 // iPhone ham, Android ham ochadi va saqlashni taklif qiladi. Ba'zi telefonlar URL qatorlarini ko'rsatmaydi,
 // shuning uchun tarmoq nomi ORG da matn bo'lib ham yozilgan. Faqat ASCII: QR kutubxonasi matnni UTF-8 siz kodlaydi.
 // Karta qisqa bo'lsin: matn ko'paysa QR maydalashib skanerlanmay qoladi (hozir 57×57; 69×69 va 97×97 o'qilmagan edi — NOTE qatori shuning uchun yo'q).
-const CONTACT_URL = 'https://yoqubjonovbilol7-rgb.github.io/aloqa/';
+// Endi orqa muqovadagi kabi buy.bushwater.uz ochiladi
+const CONTACT_URL = SITE;
 const SOCIALS = CONTACTS.filter(([ic]) => ic !== 'phone');
 const CONTACT_QR = CONTACT_URL || ['BEGIN:VCARD', 'VERSION:3.0', 'N:;BUSH;;;', 'FN:BUSH',
   'ORG:Instagram / Telegram: bush_uz',
@@ -88,7 +89,7 @@ const I = {
 const icon = (n) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
 const qr = (text, level = 'M') => { const q = qrcode(0, level); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); };
 // Rasmlar yangilanganda IMG_V ni o'zgartiring — brauzer eski nusxani ko'rsatmasin
-const IMG_V = '20261130p';
+const IMG_V = '20261130q';
 const img = (src, alt, cls = '') => `<img class="${cls}" src="img/${src}.webp?v=${IMG_V}" alt="${alt}" loading="lazy" draggable="false">`;
 
 // ---- Sahifa shablonlari ----
@@ -343,9 +344,8 @@ function adOrder() {
     <!-- Aloqa: bitta katta QR — barcha kontaktlar (CONTACT_QR) -->
     <div class="kick ct-kick">Aloqa</div>
     <h2 class="h2">Biz bilan <em>bog‘laning</em></h2>
-    <p class="lead">${CONTACT_URL ? 'Kamerani QR-kodga qarating — barcha kontaktlarimiz ochiladi.' : 'Kamerani QR-kodga qarating — raqamlarimiz va tarmoqlarimiz telefoningizga saqlanadi.'}</p>
-    <div class="qr ct-one">${qr(CONTACT_QR, CONTACT_URL ? 'M' : 'L')}</div>
-    ${foot('Buyurtma va aloqa')}`, 'paper order');
+    <p class="lead">Kamerani QR-kodga qarating — <b>buy.bushwater.uz</b> ochiladi.</p>
+    <div class="qr ct-one">${qr(CONTACT_QR, CONTACT_URL ? 'M' : 'L')}</div>    ${foot('Buyurtma va aloqa')}`, 'paper order');
 }
 
 function back() {
