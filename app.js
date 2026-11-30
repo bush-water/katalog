@@ -109,7 +109,7 @@ function cover() {
     <div class="cv-stage">
       <i class="cv-floor"></i>
       ${img('8-qirra-nikel', '8 qirra Nikel', 'cv-l')}
-      ${img('aval-mokriy', 'Aval Mokriy', 'cv-r')}
+      ${img('aval-qora', 'Aval Qora', 'cv-r')}
       ${img('dumaloq-mat-gold', 'Dumaloq Mat Gold', 'cv-c')}
     </div>
     <div class="cv-feats"><span>304 · 201 SUS</span><span>4 xil rang</span><span>15 model</span></div>
