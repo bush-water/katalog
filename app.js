@@ -89,7 +89,7 @@ const I = {
 const icon = (n) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
 const qr = (text, level = 'M') => { const q = qrcode(0, level); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); };
 // Rasmlar yangilanganda IMG_V ni o'zgartiring — brauzer eski nusxani ko'rsatmasin
-const IMG_V = '20261130z';
+const IMG_V = '20261201a';
 const img = (src, alt, cls = '') => `<img class="${cls}" src="img/${src}.webp?v=${IMG_V}" alt="${alt}" loading="lazy" draggable="false">`;
 
 // ---- Sahifa shablonlari ----
@@ -344,7 +344,7 @@ function adOrder() {
     <!-- Aloqa: bitta katta QR — barcha kontaktlar (CONTACT_QR) -->
     <div class="kick ct-kick">Aloqa</div>
     <h2 class="h2">Biz bilan <em>bog‘laning</em></h2>
-    <p class="lead">Kamerani QR-kodga qarating — <b>buy.bushwater.uz</b> ochiladi.</p>
+    <p class="lead">QR-kod orqali biz bilan bog‘laning va barcha ma’lumotlarga ega bo‘ling.</p>
     <div class="qr ct-one">${qr(CONTACT_QR, CONTACT_URL ? 'M' : 'L')}</div>    ${foot('Buyurtma va aloqa')}`, 'paper order');
 }
 
