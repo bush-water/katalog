@@ -481,3 +481,22 @@ body::after { background: rgba(247,196,31,.12); }
 .pp-stage.nx-stage, .pp-stage.duga { background: none; }
 .cv-glow, .cv-floor, .ad-gold-stage::before { display: none; }
 .ct-url { text-align: center; margin-top: 2cqw; font-weight: 600; color: var(--navy); }
+
+/* ---------- Mahsulot sahifasi: nafisroq dizayn (sushilka rasmi o'zgarmaydi) ---------- */
+.nx .pg { background: radial-gradient(ellipse 62% 52% at 76% 36%, #e3eaf9 0%, rgba(227,234,249,0) 72%), linear-gradient(180deg, #fcfdff 0%, #f2f4f9 100%); }
+.nx .pg::before { content: ""; position: absolute; inset: 2.4cqw; border: .2cqw solid rgba(201,162,74,.32); border-radius: 2.4cqw; pointer-events: none; }
+.nx-num { color: rgba(19,35,91,.035); z-index: 0; }
+.nx-title { background: linear-gradient(180deg, #1d3275 0%, #0b1534 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .4cqw; }
+.nx-kick { letter-spacing: .16em; }
+.nx-kick::after { width: 11cqw; background: linear-gradient(90deg, #f7c41f, #c9a24a); }
+.nx-sub { font-size: 3.1cqw; }
+.pp-stage.nx-stage { z-index: 1; background: none; }
+.nx-chips span { background: #fff; border-color: #e6e9f2; box-shadow: 0 .5cqw 1.4cqw rgba(19,35,91,.06); display: inline-flex; align-items: center; gap: 1cqw; }
+.nx-chips span::before { content: ""; width: 1cqw; height: 1cqw; border-radius: 50%; background: linear-gradient(135deg, #f7c41f, #c9a24a); }
+.nx .sw > button, .nx .sw > span { box-shadow: 0 .5cqw 1.4cqw rgba(19,35,91,.07); border-color: #e6e9f2; }
+.nx .sw > button.on { border-color: var(--navy); box-shadow: 0 0 0 .6cqw rgba(247,196,31,.28), 0 .6cqw 1.6cqw rgba(19,35,91,.12); }
+.nx-lbl { display: flex; align-items: center; gap: 1.6cqw; }
+.nx-lbl::after { content: ""; flex: 1; height: .2cqw; background: linear-gradient(90deg, rgba(201,162,74,.45), rgba(201,162,74,0)); }
+.nx-sizes button { background: #fff; border-color: #e6e9f2; box-shadow: 0 .6cqw 1.6cqw rgba(19,35,91,.07); }
+.nx-sizes button.on { background: linear-gradient(160deg, #ffd94d 0%, #f3b80c 100%); border-color: #f3b80c; box-shadow: 0 .8cqw 2.2cqw rgba(243,184,12,.35); }
+.nx-foot { border-top: .2cqw solid transparent; border-image: linear-gradient(90deg, rgba(201,162,74,.5), rgba(19,35,91,.08)) 1; }
