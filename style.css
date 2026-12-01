@@ -484,7 +484,6 @@ body::after { background: rgba(247,196,31,.12); }
 
 /* ---------- Mahsulot sahifasi: nafisroq dizayn (sushilka rasmi o'zgarmaydi) ---------- */
 .nx .pg { background: radial-gradient(ellipse 62% 52% at 76% 36%, #e3eaf9 0%, rgba(227,234,249,0) 72%), linear-gradient(180deg, #fcfdff 0%, #f2f4f9 100%); }
-.nx .pg::before { content: ""; position: absolute; inset: 2.4cqw; border: .2cqw solid rgba(201,162,74,.32); border-radius: 2.4cqw; pointer-events: none; }
 .nx-num { color: rgba(19,35,91,.035); z-index: 0; }
 .nx-title { background: linear-gradient(180deg, #1d3275 0%, #0b1534 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .4cqw; }
 .nx-kick { letter-spacing: .16em; }

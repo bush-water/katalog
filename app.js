@@ -50,7 +50,7 @@ const PRODUCTS = {
   ],
   elektr: [
     { slug: 'e-dumaloq', name: 'Dumaloq', steel: '304 SUS', eni: 49, sizes: S3, colors: ALL, text: 'Elektr tarmog‘iga ulanadi — isitish o‘chiq paytda ham sochiq doim quruq.' },
-    { slug: 'e-kvadrat', name: 'Kvadrat', steel: '304 SUS', eni: 49, size: '100x49', sizes: S3, colors: ALL, text: 'Kvadrat narvonli elektr sushilka — yil bo‘yi issiq va quruq.' },
+    { slug: 'e-kvadrat', name: 'Kvadrat', steel: '304 SUS', eni: 49, sizes: S3, colors: ALL, text: 'Kvadrat narvonli elektr sushilka — yil bo‘yi issiq va quruq.' },
   ],
   duga: [
     { slug: 'd-aval', name: 'Aval', steel: '304 SUS', sizes: ['80×80', '90×90', '100×100', '110×110', '120×120', '130×130', '140×140', '150×150'], colors: ['nikel'], text: 'Burchak vannalar uchun silliq yoysimon duga.' },
@@ -89,7 +89,7 @@ const I = {
 const icon = (n) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
 const qr = (text, level = 'M') => { const q = qrcode(0, level); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); };
 // Rasmlar yangilanganda IMG_V ni o'zgartiring — brauzer eski nusxani ko'rsatmasin
-const IMG_V = '20261201zk';
+const IMG_V = '20261201zm';
 const img = (src, alt, cls = '') => `<img class="${cls}" src="img/${src}.webp?v=${IMG_V}" alt="${alt}" loading="lazy" draggable="false">`;
 
 // ---- Sahifa shablonlari ----
@@ -184,14 +184,15 @@ function product(key, p) {
     : ''; // bitta po'latli modelda po'lat pastdagi belgilar qatorida ko'rsatiladi
   // Barcha ranglardagi o'lchamlar (ba'zi rang faqat 60/80/100 da bo'ladi — u tugmalar o'chib turadi)
   const all = [...new Set(Object.values(AVAIL[p.slug]).flat())].sort(bySize);
-  // Dastlab 80 sm (yo'q bo'lsa eng kattasi); modelda size yozilgan bo'lsa — o'sha
-  const size = p.size || all.find((s) => s.startsWith('80x')) || all[all.length - 1];
+  // Dastlab: sushilkalar 100 sm, dugalar 80 sm (yo'q bo'lsa eng kattasi); modelda size yozilgan bo'lsa — o'sha
+  const size = p.size || (key === 'duga' ? all.find((s) => s.startsWith('80x')) : all.find((s) => s.startsWith('100x'))) || all[all.length - 1];
   const label = (s) => (key === 'duga' ? s.replace('x', '×') : s.split('x')[0]);
   // 50×70 versiyada (window.SW_ODD) mahsulot sahifasi yo'q — faqat o'lchamli varaq, rang tugmalari uning ostida
   // har bir rang alohida varaq
   if (moveSw) {
-    if (p.colors.length > 1) colorPages(p.slug, p.name, p.colors, size);
-    else specPage(`${p.slug}-${first}-${size}`, p.name, p.slug, sw);
+    const last = all[all.length - 1]; // 50×70: har bir modelning eng katta o'lchami
+    if (p.colors.length > 1) colorPages(p.slug, p.name, p.colors, last);
+    else specPage(`${p.slug}-${first}-${last}`, p.name, p.slug, sw);
     return;
   }
   const chips = [p.alt ? null : p.steel, key === 'duga' ? 'Vanna uchun' : `Eni ${p.eni} sm`, key === 'duga' ? 'Istalgan rang' : p.colors.length > 1 ? `${p.colors.length} xil rang` : 'Nikel', `${all.length} o‘lcham`, 'Zanglamaydi'].filter(Boolean);
@@ -229,7 +230,7 @@ const bySize = (a, b) => parseInt(a, 10) - parseInt(b, 10) || parseInt(a.split('
 function colorPages(slug, name, colors, size) {
   colors.forEach((cur) => {
     const sizes = AVAIL[slug][cur];
-    const sz = sizes.includes(size) ? size : sizes.find((s) => s.startsWith('80x')) || sizes[sizes.length - 1];
+    const sz = sizes.includes(size) ? size : sizes.find((s) => s.startsWith('100x')) || sizes[sizes.length - 1];
     const sw = `<div class="sw" style="pointer-events:none" aria-label="Rang">${colors.map((c) => `<button class="${c === cur ? 'on' : ''}" data-color="${c}" style="--c:${COLORS[c][1]};--img:url(img/sw/${c}.png?v=${IMG_V})" title="${COLORS[c][0]}"><i></i><span>${COLORS[c][0]}</span></button>`).join('')}</div>`;
     specPage(`${slug}-${cur}-${sz}`, `${name} ${COLORS[cur][0]}`, slug, sw);
   });
