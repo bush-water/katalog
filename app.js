@@ -89,7 +89,7 @@ const I = {
 const icon = (n) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
 const qr = (text, level = 'M') => { const q = qrcode(0, level); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); };
 // Rasmlar yangilanganda IMG_V ni o'zgartiring — brauzer eski nusxani ko'rsatmasin
-const IMG_V = '20261201zb';
+const IMG_V = '20261201zc';
 const img = (src, alt, cls = '') => `<img class="${cls}" src="img/${src}.webp?v=${IMG_V}" alt="${alt}" loading="lazy" draggable="false">`;
 
 // ---- Sahifa shablonlari ----
@@ -369,7 +369,8 @@ if (full) {
   toc.push(['Suvli sushilkalar', divider('suvli', '01', 'Suvli sushilkalar', 'Isitish tizimiga ulanadi: issiq suv aylanib sochiqni quritadi.')]);
 }
 PRODUCTS.suvli.forEach((p) => product('suvli', p));
-toc.push(['Po‘lat turlari: 304 va 201', steelPage()]);
+// Dumaloq 201 olib tashlandi (2026-12-01): 304/201 sahifasi va 201 varag'i chiqarilmaydi
+// toc.push(['Po‘lat turlari: 304 va 201', steelPage()]);
 toc.push(['1 ta va 2 ta quloq', earPages()]);
 toc.push(['Nostandart o‘lcham', adCustom()]);
 if (full) toc.push(['Elektr sushilkalar', divider('elektr', '02', 'Elektr sushilkalar', 'Rozetkaga ulanadi — isitish mavsumidan qat’i nazar yil bo‘yi ishlaydi.')]);
