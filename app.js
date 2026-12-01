@@ -89,7 +89,7 @@ const I = {
 const icon = (n) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
 const qr = (text, level = 'M') => { const q = qrcode(0, level); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); };
 // Rasmlar yangilanganda IMG_V ni o'zgartiring — brauzer eski nusxani ko'rsatmasin
-const IMG_V = '20261201zd';
+const IMG_V = '20261201ze';
 const img = (src, alt, cls = '') => `<img class="${cls}" src="img/${src}.webp?v=${IMG_V}" alt="${alt}" loading="lazy" draggable="false">`;
 
 // ---- Sahifa shablonlari ----
@@ -283,10 +283,7 @@ function steelPage() {
       <figure>${img('dumaloq-201-nikel', 'Dumaloq 201 SUS')}<figcaption>201 SUS</figcaption></figure>
     </div>
     ${foot('Po‘lat turlari')}`, 'paper');
-  // 201 varag'i o'z rang tugmalari bilan (bu varaqning chap juft mahsulot sahifasi yo'q)
-  const sw201 = `<div class="sw sw-spec" data-spec="dumaloq-201" data-size="80x46" role="group" aria-label="Rang tanlash">${ALL.map((c) => `<button class="${c === 'nikel' ? 'on' : ''}" data-color="${c}" style="--c:${COLORS[c][1]};--img:url(img/sw/${c}.png?v=${IMG_V})" title="${COLORS[c][0]}"><i></i><span>${COLORS[c][0]}</span></button>`).join('')}</div>`;
-  if (window.SW_ODD) colorPages('dumaloq-201', 'Dumaloq 201', ALL, '80x46');
-  else specPage('dumaloq-201-nikel-80x46', 'Dumaloq 201', 'dumaloq-201-spec', sw201);
+  // Dumaloq 201 o'lchamlari varag'i olib tashlandi (2026-12-01)
   return i;
 }
 
@@ -324,6 +321,30 @@ function adPartner() {
 
 // M shaklli suvli sushilka: bitta varaq (img/s/m-nikel — rasmlar va o'lchamlar 52/67/78 × 46 sm shu rasmda)
 const mPage = () => specPage('m-nikel', 'M shakl');
+// M uchun mahsulot sahifasi (chap) — dugalardagidek: "Istalgan rangga bo'yab beramiz", o'lchamlar 52/67/78 × 46
+AVAIL.m = { nikel: ['52x46', '67x46', '78x46'] };
+function mProduct() {
+  if (window.SW_ODD) return pages.length;
+  const sizes = AVAIL.m.nikel, size = '78x46';
+  const paint = `<div class="paint"><span class="paint-dots">${ALL.map((c) => `<i style="background:${COLORS[c][1]}"></i>`).join('')}<i class="more">+</i></span><span><b>Istalgan rangga bo‘yab beramiz</b>Nikel, Qora, Mokriy, Mat Gold yoki o‘zingiz xohlagan rang</span></div>`;
+  const chips = ['304 SUS', 'Eni 46 sm', 'Istalgan rang', `${sizes.length} o‘lcham`, 'Zanglamaydi'];
+  return add(`
+    <img class="nx-logo" src="img/logo-light.webp" alt="BUSH">
+    <div class="nx-num">${String(++productNo).padStart(2, '0')}</div>
+    <div class="nx-text">
+      <div class="nx-kick">${CAT.suvli}</div>
+      <h3 class="nx-title">M shakl</h3>
+      <p class="nx-sub">M shaklidagi suvli sushilka — ixcham va o‘ziga xos ko‘rinish.</p>
+    </div>
+    <div class="pp-stage nx-stage" data-base="m" data-slug="m" data-color="nikel" data-size="${size}">
+      ${img(`p/m-nikel-${size}`, 'M shaklli sushilka', 'pp-img')}
+    </div>
+    <div class="nx-chips">${chips.map((c) => `<span>${c}</span>`).join('')}</div>
+    ${paint}
+    <div class="nx-lbl">O‘lchamni tanlang (× 46 sm)</div>
+    <div class="pp-sizes nx-sizes">${sizes.map((z) => `<button class="${z === size ? 'on' : ''}" data-size="${z}"><b>${z.split('x')[0]}</b>sm <small>${z.replace('x', '×')}</small></button>`).join('')}</div>
+    ${contactFoot()}`, 'prod nx');
+}
 
 function adOrder() {
   return add(`
@@ -369,7 +390,6 @@ if (full) {
   toc.push(['Suvli sushilkalar', divider('suvli', '01', 'Suvli sushilkalar', 'Isitish tizimiga ulanadi: issiq suv aylanib sochiqni quritadi.')]);
 }
 PRODUCTS.suvli.forEach((p) => product('suvli', p));
-toc.push(['Po‘lat turlari: 304 va 201', steelPage()]);
 toc.push(['1 ta va 2 ta quloq', earPages()]);
 toc.push(['Nostandart o‘lcham', adCustom()]);
 if (full) toc.push(['Elektr sushilkalar', divider('elektr', '02', 'Elektr sushilkalar', 'Rozetkaga ulanadi — isitish mavsumidan qat’i nazar yil bo‘yi ishlaydi.')]);
@@ -380,7 +400,9 @@ if (full) {
 }
 PRODUCTS.duga.forEach((p) => product('duga', p));
 // Bitta sahifali — shu yerda turadi, oldinroq qo'yilsa mahsulot/o'lcham juftliklari surilib ketadi
-toc.push(['M shaklli sushilka', mPage()]);
+toc.push(['M shaklli sushilka', mProduct()]);
+mPage();
+toc.push(['Po‘lat turlari: 304 va 201', steelPage()]);
 toc.push(['Buyurtma va aloqa', adOrder()]);
 // Kitobda sahifalar soni juft bo'lishi kerak (50×70 da mahsulot sahifalari yo'qligi sababli toq bo'lib qolishi mumkin)
 if (full) {
