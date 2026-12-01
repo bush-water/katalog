@@ -89,7 +89,7 @@ const I = {
 const icon = (n) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
 const qr = (text, level = 'M') => { const q = qrcode(0, level); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); };
 // Rasmlar yangilanganda IMG_V ni o'zgartiring — brauzer eski nusxani ko'rsatmasin
-const IMG_V = '20261201ze';
+const IMG_V = '20261201zf';
 const img = (src, alt, cls = '') => `<img class="${cls}" src="img/${src}.webp?v=${IMG_V}" alt="${alt}" loading="lazy" draggable="false">`;
 
 // ---- Sahifa shablonlari ----
@@ -240,7 +240,7 @@ function colorPages(slug, name, colors, size) {
 function specPage(file, name, base = '', sw = '') {
   const pic = img(`s/${file}`, `${name} o‘lchamlari`, 'spec-img').replace('<img', `<img data-for="${base}"`);
   // Dugalar va M: "Istalgan rangga bo'yab beramiz" varaq rasmining ichida, M varag'idagi to'q ko'k yo'lak uslubida
-  if (window.SW_ODD && /^(d-|m-)/.test(file)) { // faqat 50×70 da; A4 da toq sahifada yo'q
+  if (window.SW_ODD && /^d-/.test(file)) { // faqat 50×70 da, dugalarda; M varag'ida rang yo'lagi olib tashlangan
     const strip = `<div class="spec-paint"><div class="mstrip"><span class="paint-dots">${ALL.map((c) => `<i style="background:${COLORS[c][1]}"></i>`).join('')}</span><span><b>Istalgan rangga bo‘yab beramiz</b><em>Nikel, Qora, Mokriy, Mat Gold yoki o‘zingiz xohlagan rang</em></span></div></div>`;
     return add(`<div class="spec-box"><div class="spec-frame">${pic}${strip}</div></div>
     ${contactFoot()}`, 'spec');
