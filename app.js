@@ -20,8 +20,8 @@ const CONTACTS = [
 // iPhone ham, Android ham ochadi va saqlashni taklif qiladi. Ba'zi telefonlar URL qatorlarini ko'rsatmaydi,
 // shuning uchun tarmoq nomi ORG da matn bo'lib ham yozilgan. Faqat ASCII: QR kutubxonasi matnni UTF-8 siz kodlaydi.
 // Karta qisqa bo'lsin: matn ko'paysa QR maydalashib skanerlanmay qoladi (hozir 57×57; 69×69 va 97×97 o'qilmagan edi — NOTE qatori shuning uchun yo'q).
-// Endi orqa muqovadagi kabi buy.bushwater.uz ochiladi
-const CONTACT_URL = SITE;
+// QR aloqa sahifasini ochadi (buy.bushwater.uz emas — u buyurtma QR'ida)
+const CONTACT_URL = 'https://yoqubjonovbilol7-rgb.github.io/aloqa/';
 const SOCIALS = CONTACTS.filter(([ic]) => ic !== 'phone');
 const CONTACT_QR = CONTACT_URL || ['BEGIN:VCARD', 'VERSION:3.0', 'N:;BUSH;;;', 'FN:BUSH',
   'ORG:Instagram / Telegram: bush_uz',
