@@ -159,7 +159,9 @@ a { color: inherit; text-decoration: none; }
 .sw > button, .sw > span { display: flex; align-items: center; gap: 1.4cqw; font-size: 2.6cqw; font-weight: 700; color: var(--navy); padding: 1cqw 2.2cqw 1cqw 1cqw; border-radius: 99px; border: .35cqw solid var(--line); background: #fff; transition: border-color .2s; }
 .sw > button.on { border-color: var(--navy); }
 /* doiracha — haqiqiy metall namunasi (img/sw/*.png), bo'lmasa gradient */
-.sw i { width: 4.2cqw; height: 4.2cqw; border-radius: 50%; background: var(--img, var(--c)); background-size: cover; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); }
+/* --c (rang) va --img (namuna surati) tugmaning style atributida beriladi; bu yerda — standart qiymatlar */
+.sw > button { --c: transparent; --img: var(--c); }
+.sw i { width: 4.2cqw; height: 4.2cqw; border-radius: 50%; background: var(--img); background-size: cover; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); }
 .pp-sizes { display: flex; flex-wrap: wrap; gap: 1.2cqw; align-items: center; }
 .pp-sizes .lbl { width: 100%; font-size: 2.4cqw; font-weight: 800; color: var(--gold); text-transform: uppercase; letter-spacing: .1em; }
 .pp-sizes em { font-style: normal; font-size: 2.5cqw; font-weight: 700; background: var(--navy); color: #fff; padding: .8cqw 1.8cqw; border-radius: 1.4cqw; }
