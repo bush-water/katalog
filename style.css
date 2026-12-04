@@ -513,3 +513,35 @@ body::after { background: rgba(247,196,31,.12); }
 .ad-colors { gap: 1.6cqw; flex-wrap: wrap; }
 .ad-colors span { padding: 1cqw 2.2cqw 1cqw 1.1cqw; border-radius: 99px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); }
 .ad-btn { box-shadow: 0 1.4cqw 3.4cqw rgba(247,196,31,.35); }
+
+/* ---------- Umumiy sahifalar: nafis tartib (mahsulot, duga va M sahifalariga tegmaydi) ---------- */
+/* Biz haqimizda: afzalliklar — bo'sh joyni to'ldiruvchi kartochkalar */
+.paper .feat { flex: 1; min-height: 0; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 2.2cqw; margin-bottom: 3cqw; }
+.paper .feat li { min-height: 0; flex-direction: row; align-items: center; gap: 2.4cqw; padding: 2cqw 2.6cqw; border-radius: 3cqw; background: linear-gradient(160deg, #fff, #fbf6ea); border: 1px solid rgba(201,162,74,.28); box-shadow: 0 1.2cqw 3cqw rgba(60,50,30,.07); }
+.paper .feat li:last-child { grid-column: span 2; justify-content: center; }
+.paper .feat .ic { flex: none; width: 6.6cqw; height: 6.6cqw; padding: 1.5cqw; }
+.paper .feat b { font-size: 3.1cqw; margin-bottom: .3cqw; }
+.paper .feat span { font-size: 2.45cqw; line-height: 1.3; }
+.stats span { display: block; margin-top: 1cqw; line-height: 1.25; }
+
+/* Mundarija: sahifa bo'yicha teng taqsimlangan qatorlar, o'ngda oltin o'q */
+.toc { flex: 1; min-height: 0; grid-auto-rows: 1fr; gap: 0; margin: 1cqw 0 5cqw; border-top: 1px solid var(--line); }
+.toc li { display: flex; border-bottom: 1px solid var(--line); }
+.toc button { align-items: center; border-radius: 0; padding: 0 1.6cqw; }
+.toc button::before { display: grid; place-items: center; flex: none; width: 6.4cqw; height: 6.4cqw; border-radius: 50%; border: .3cqw solid rgba(201,162,74,.55); font-size: 2.4cqw; }
+.toc button span { flex: 1; }
+.toc button::after { content: "→"; font-size: 3.4cqw; font-weight: 700; color: var(--gold); opacity: .7; transition: transform .2s, opacity .2s; }
+.toc button:hover::after { opacity: 1; transform: translateX(.8cqw); }
+
+/* Bo'lim sahifalari: sarlavha ostida oltin chiziq, kartochkalar qolgan joyni to'liq egallaydi */
+.dv-num { display: none; }
+.kick.light b { margin-left: 1.4cqw; padding: .3cqw 1.6cqw; border-radius: 99px; background: var(--yellow); color: var(--navy-2); letter-spacing: .08em; }
+.dv-p::after { content: ""; display: block; width: 14cqw; height: .5cqw; margin-top: 4cqw; border-radius: 99px; background: linear-gradient(90deg, var(--yellow), rgba(247,196,31,0)); }
+.dv-grid { flex: 1; min-height: 0; margin: 5cqw 0 4cqw; grid-auto-rows: 1fr; }
+.dv-grid figure, .dv-grid.n2 figure { height: auto; min-height: 0; padding: 3cqw 2.5cqw 2.6cqw; }
+.dv-grid figcaption { margin-top: 2cqw; padding: .8cqw 2.6cqw; border-radius: 99px; background: rgba(247,196,31,.1); border: 1px solid rgba(247,196,31,.3); }
+
+/* Orqa muqova: ijtimoiy tarmoqlar qatori */
+.bk-soc { position: relative; display: flex; align-items: center; gap: 1.6cqw; font-size: 3cqw; font-weight: 700; color: #e9d7a8; }
+.bk-soc .ic { width: 6.4cqw; height: 6.4cqw; padding: 1.4cqw; border-radius: 50%; color: #fff; background: var(--b); }
+.bk-soc span { margin-left: 1cqw; letter-spacing: .04em; }

@@ -113,7 +113,7 @@ function cover() {
       ${img('aval-mokriy', 'Aval Mokriy', 'cv-r')}
       ${img('dumaloq-mat-gold', 'Dumaloq Mat Gold', 'cv-c')}
     </div>
-    <div class="cv-feats"><span>304 · 201 SUS</span><span>4 xil rang</span><span>15 model</span></div>
+    <div class="cv-feats"><span>304 · 201 SUS</span><span>4 xil rang</span><span>14 model</span></div>
     <div class="cv-open"><i></i>Ochish uchun → tugmasini bosing</div>`, 'cover', true);
 }
 
@@ -126,7 +126,7 @@ function about() {
     <div class="stats">
       <div><b>14</b><span>model</span></div>
       <div><b>4</b><span>rang</span></div>
-      <div><b>2</b><span>po‘lat turi: 304, 201</span></div>
+      <div><b>2</b><span>po‘lat turi<br>304 · 201</span></div>
     </div>
     <ul class="feat">${f.map(([i, t, s]) => `<li>${icon(i)}<div><b>${t}</b><span>${s}</span></div></li>`).join('')}</ul>
     ${foot('')}`, 'paper');
@@ -159,7 +159,7 @@ function divider(key, num, title, sub) {
   const list = PRODUCTS[key];
     return add(`
     <div class="dv-num">${num}</div>
-    <div class="kick light">Bo‘lim</div>
+    <div class="kick light">Bo‘lim<b>${num}</b></div>
     <h2 class="dv-h">${title}</h2>
     <p class="dv-p">${sub}</p>
     <div class="dv-grid n${Math.min(list.length, 4)}">${list.slice(0, 4).map((p) => `<figure>${img(`${p.slug}-nikel`, p.name)}<figcaption>${p.name}</figcaption></figure>`).join('')}</div>
@@ -377,7 +377,8 @@ function back() {
     <img class="bk-logo" src="img/logo.webp" alt="BUSH Water Resistant">
     <p class="bk-sl">Uy uchun ideal yechim!</p>
     <div class="bk-qr"><div class="qr">${qr('https://yoqubjonovbilol7-rgb.github.io/aloqa/')}</div><b>Aloqa</b></div>
-    <div class="bk-ph">${PHONES.join('<br>')}</div>`, 'cover back', true);
+    <div class="bk-ph">${PHONES.join('<br>')}</div>
+    <div class="bk-soc">${CONTACTS.filter(([ic]) => ic !== 'phone' && ic !== 'wa').map(([ic, , , , c]) => `<i style="--b:${c}">${icon(ic)}</i>`).join('')}<span>bush_uz</span></div>`, 'cover back', true);
 }
 
 // ---- Kitob tartibi (juft sahifalar soni: muqova va orqa muqova alohida turadi) ----
