@@ -113,8 +113,7 @@ function cover() {
       ${img('aval-mokriy', 'Aval Mokriy', 'cv-r')}
       ${img('dumaloq-mat-gold', 'Dumaloq Mat Gold', 'cv-c')}
     </div>
-    <div class="cv-feats"><span>304 · 201 SUS</span><span>4 xil rang</span><span>14 model</span></div>
-    <div class="cv-open"><i></i>Ochish uchun → tugmasini bosing</div>`, 'cover', true);
+    <div class="cv-feats"><span>304 · 201 SUS</span><span>4 xil rang</span><span>14 model</span></div>`, 'cover', true);
 }
 
 function about() {
