@@ -534,7 +534,6 @@ body::after { background: rgba(247,196,31,.12); }
 /* Bo'lim sahifalari: sarlavha ostida oltin chiziq, kartochkalar qolgan joyni to'liq egallaydi */
 .dv-num { display: none; }
 .kick.light b { margin-left: 1.4cqw; padding: .3cqw 1.6cqw; border-radius: 99px; background: var(--yellow); color: var(--navy-2); letter-spacing: .08em; }
-.dv-p::after { content: ""; display: block; width: 14cqw; height: .5cqw; margin-top: 4cqw; border-radius: 99px; background: linear-gradient(90deg, var(--yellow), rgba(247,196,31,0)); }
 .dv-grid { flex: 1; min-height: 0; margin: 5cqw 0 4cqw; grid-auto-rows: 1fr; }
 .dv-grid figure, .dv-grid.n2 figure { height: auto; min-height: 0; padding: 3cqw 2.5cqw 2.6cqw; }
 .dv-grid figcaption { margin-top: 2cqw; padding: .8cqw 2.6cqw; border-radius: 99px; background: rgba(247,196,31,.1); border: 1px solid rgba(247,196,31,.3); }
