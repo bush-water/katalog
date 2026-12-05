@@ -89,7 +89,7 @@ const I = {
 const icon = (n) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
 const qr = (text, level = 'M') => { const q = qrcode(0, level); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); };
 // Rasmlar yangilanganda IMG_V ni o'zgartiring — brauzer eski nusxani ko'rsatmasin
-const IMG_V = '20261205f';
+const IMG_V = '20261205h';
 const img = (src, alt, cls = '') => `<img class="${cls}" src="img/${src}.webp?v=${IMG_V}" alt="${alt}" loading="lazy" draggable="false">`;
 
 // ---- Sahifa shablonlari ----
@@ -318,8 +318,9 @@ function adPartner() {
     <div class="pt-call">${icon('phone')}<div><span>Hamkor bo‘lish uchun qo‘ng‘iroq qiling</span>${PHONES.map((p) => `<a href="tel:${p.replace(/\s/g, '')}">${p}</a>`).join('')}</div></div>`, 'ad ad-dark');
 }
 
-// M shaklli suvli sushilka: bitta varaq (img/s/m-nikel — rasmlar va o'lchamlar 52/67/78 × 46 sm shu rasmda)
-const mPage = () => specPage('m-nikel', 'M shakl');
+// M shaklli suvli sushilka: o'lchamlar varag'i (52/67/78 × 46 sm)
+// har o'lchamga alohida varaq (img/s/m-nikel-52x46 …): chap betda o'lcham almashsa, bu varaq ham almashadi
+const mPage = () => specPage('m-nikel-78x46', 'M shakl', 'm');
 // M uchun mahsulot sahifasi (chap) — dugalardagidek: "Istalgan rangga bo'yab beramiz", o'lchamlar 52/67/78 × 46
 AVAIL.m = { nikel: ['52x46', '67x46', '78x46'] };
 function mProduct() {
@@ -486,7 +487,8 @@ function showVariant(page, s) {
   const pic = page.querySelector('.pp-img');
   pic.src = `img/p/${file}.webp?v=${IMG_V}`;
   // Sushilka bo'yi rasmda ham sezilsin: 40 sm pastroq, 100 sm to'liq balandlikda (dugalarda emas)
-  pic.style.maxHeight = s.slug.startsWith('d-') ? '' : `${55 + 0.45 * parseInt(s.size, 10)}%`;
+  // M: bo'yi aniq nisbatda (52/78, 67/78, 78/78) — eni hammasida bir xil (46 sm), keng 52 sm kattaroq ko'rinib qolmasin
+  pic.style.maxHeight = s.slug.startsWith('d-') ? '' : s.slug === 'm' ? `${100 * parseInt(s.size, 10) / 78}%` : `${55 + 0.45 * parseInt(s.size, 10)}%`;
   document.querySelectorAll(`.sw[data-for="${s.base}"] button`).forEach((b) => {
     b.disabled = !colors[b.dataset.color];
     b.classList.toggle('on', b.dataset.color === s.color);
