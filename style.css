@@ -608,12 +608,12 @@ body::after { background: rgba(247,196,31,.12); }
 .spec-frame .spec-img { object-fit: contain; }
 
 
-/* Muqova va orqa muqova: to'q siyoh (binafsha) rang — sushilkalar ortida yumshoq yorug'lik */
+/* Muqova va orqa muqova: to'q ko'k rang — sushilkalar ortida yumshoq yorug'lik */
 .cover .pg {
   background:
-    radial-gradient(ellipse 75% 45% at 50% 72%, rgba(150,100,230,.28) 0%, rgba(150,100,230,0) 70%),
-    radial-gradient(ellipse 90% 60% at 50% 20%, #4a2a8a 0%, rgba(74,42,138,0) 75%),
-    linear-gradient(175deg, #34196b 0%, #261253 50%, #160a33 100%);
+    radial-gradient(ellipse 75% 45% at 50% 72%, rgba(90,140,240,.25) 0%, rgba(90,140,240,0) 70%),
+    radial-gradient(ellipse 90% 60% at 50% 20%, #1e3f8f 0%, rgba(30,63,143,0) 75%),
+    linear-gradient(175deg, #13306f 0%, #0c2154 50%, #06122f 100%);
 }
 .cover .cv-stage img { filter: drop-shadow(0 2.6cqw 2.4cqw rgba(8,20,60,.45)); }
 .cv-feats span { background: rgba(255,255,255,.1); border-color: rgba(247,196,31,.6); color: #fff; }
