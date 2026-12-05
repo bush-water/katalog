@@ -589,3 +589,24 @@ body::after { background: rgba(247,196,31,.12); }
   box-shadow: 0 1.4cqw 3.4cqw rgba(110,85,40,.14), inset 0 0 0 .6cqw rgba(255,255,255,.7);
 }
 .nx-stage .pp-img { filter: drop-shadow(0 1.6cqw 1.6cqw rgba(60,50,30,.22)); }
+
+/* Toq sahifalar (o'lchamlar varag'i): juft sahifalardagi kabi qumrang fon va bir xil ramka */
+.spec .pg {
+  padding-top: 4cqw;
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 45%, rgba(255,252,245,.95) 0%, rgba(255,252,245,0) 70%),
+    radial-gradient(ellipse 90% 60% at 90% 100%, rgba(201,162,74,.16), transparent 70%),
+    linear-gradient(165deg, #f4ede1 0%, #e9dfcd 55%, #ddcfb7 100%);
+}
+.spec-frame {
+  align-self: center; width: auto; max-width: calc(100% - 8cqw); aspect-ratio: 960 / 1200; object-fit: cover;
+  border-radius: 3cqw; border: .35cqw solid rgba(201,162,74,.55); background: #fff;
+  box-shadow: 0 1.4cqw 3.4cqw rgba(110,85,40,.14);
+}
+.spec-frame { overflow: hidden; }
+.spec .nx-foot { border-top: .2cqw solid transparent; border-image: linear-gradient(90deg, rgba(160,124,50,.55), rgba(110,85,40,.12)) 1; }
+.spec .pg > .spec-img + .nx-foot, .spec-sw + .nx-foot, .spec-box + .nx-foot { margin-top: 1.6cqw; }
+/* Varaq butunligicha ko'rinsin (kesilmasin): ramka bo'sh joyga 4:5 nisbatda sig'adi */
+.spec-box { container-type: size; margin: 0 4cqw; }
+.spec .spec-frame { height: auto; width: min(100cqw, 80cqh); max-width: none; align-self: center; }
+.spec-frame .spec-img { object-fit: contain; }

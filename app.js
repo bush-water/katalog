@@ -244,7 +244,7 @@ function specPage(file, name, base = '', sw = '') {
     return add(`<div class="spec-box"><div class="spec-frame">${pic}${strip}</div></div>
     ${contactFoot()}`, 'spec');
   }
-  return add(`${pic}
+  return add(`<div class="spec-box"><div class="spec-frame">${pic}</div></div>
     ${sw ? `<div class="spec-sw">${sw}</div>` : ''}
     ${contactFoot()}`, 'spec');
 }
