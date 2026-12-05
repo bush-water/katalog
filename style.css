@@ -580,3 +580,12 @@ body::after { background: rgba(247,196,31,.12); }
 .nx-chips { flex-wrap: nowrap; gap: .8cqw; }
 .nx-chips span { font-size: 1.95cqw; padding: .8cqw 1.4cqw; white-space: nowrap; }
 .nx .sw { margin-top: 2cqw; }
+
+/* Juft sahifalar: sushilka, duga va M rasmi bir xil ramkada — oq-krem karta, oltinrang chegara */
+.pp-stage.nx-stage, .pp-stage.nx-stage.duga, .pp-stage.nx-stage:not(.duga) {
+  padding: 2.4cqw; border-radius: 3cqw; overflow: hidden; margin: 1.8cqw 0 1.8cqw;
+  background: radial-gradient(ellipse 70% 60% at 50% 45%, #fff 0%, #fbf8f2 60%, #f3ede2 100%);
+  border: .35cqw solid rgba(201,162,74,.55);
+  box-shadow: 0 1.4cqw 3.4cqw rgba(110,85,40,.14), inset 0 0 0 .6cqw rgba(255,255,255,.7);
+}
+.nx-stage .pp-img { filter: drop-shadow(0 1.6cqw 1.6cqw rgba(60,50,30,.22)); }
