@@ -197,10 +197,9 @@ function product(key, p) {
   const chips = [p.alt ? null : p.steel, key === 'duga' ? 'Vanna uchun' : `Eni ${p.eni} sm`, key === 'duga' ? 'Istalgan rang' : p.colors.length > 1 ? `${p.colors.length} xil rang` : 'Nikel', `${all.length} o‘lcham`, 'Zanglamaydi'].filter(Boolean);
   // Qorong'i reklama uslubi: chapda sarlavha, o'ngda katta mahsulot, pastda bosiladigan o'lcham kartalari
   add(`
-    <img class="nx-logo" src="img/logo-light.webp" alt="BUSH">
+    <div class="nx-head"><img class="nx-logo" src="img/logo-light.webp" alt="BUSH"><div class="nx-kick">${CAT[key]}</div></div>
     <div class="nx-num">${String(++productNo).padStart(2, '0')}</div>
     <div class="nx-text">
-      <div class="nx-kick">${CAT[key]}</div>
       <h3 class="nx-title">${p.name}</h3>
       <p class="nx-sub">${p.text}</p>
       ${steel}
@@ -329,10 +328,9 @@ function mProduct() {
   const paint = `<div class="paint"><span class="paint-dots">${ALL.map((c) => `<i style="background:${COLORS[c][1]}"></i>`).join('')}<i class="more">+</i></span><span><b>Istalgan rangga bo‘yab beramiz</b>Nikel, Qora, Mokriy, Mat Gold yoki o‘zingiz xohlagan rang</span></div>`;
   const chips = ['304 SUS', 'Eni 46 sm', 'Istalgan rang', `${sizes.length} o‘lcham`, 'Zanglamaydi'];
   return add(`
-    <img class="nx-logo" src="img/logo-light.webp" alt="BUSH">
+    <div class="nx-head"><img class="nx-logo" src="img/logo-light.webp" alt="BUSH"><div class="nx-kick">${CAT.suvli}</div></div>
     <div class="nx-num">${String(++productNo).padStart(2, '0')}</div>
     <div class="nx-text">
-      <div class="nx-kick">${CAT.suvli}</div>
       <h3 class="nx-title">M shakl</h3>
       <p class="nx-sub">M shaklidagi suvli sushilka — ixcham va o‘ziga xos ko‘rinish.</p>
     </div>

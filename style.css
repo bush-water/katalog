@@ -563,3 +563,9 @@ body::after { background: rgba(247,196,31,.12); }
 .nx-stage .pp-img, .nx-stage:not(.duga) .pp-img { max-width: 100%; max-height: 100%; }
 .nx-stage.duga .pp-img { max-width: 72%; }
 
+
+/* "Suvli sushilka" yozuvi BUSH logotipi yonida, bitta qatorda (o'lchamlar varag'idagi sarlavha kabi) */
+.nx-head { position: relative; z-index: 2; display: flex; align-items: center; gap: 2.6cqw; }
+.nx-head .nx-kick { padding-left: 2.6cqw; border-left: .4cqw solid var(--yellow); line-height: 1.2; }
+.nx-head .nx-kick::after { display: none; }
+.nx-text { margin-top: 2cqw; }
