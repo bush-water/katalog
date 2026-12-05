@@ -549,9 +549,16 @@ body::after { background: rgba(247,196,31,.12); }
 /* Xrom, qora va oltin sushilkalar ham, oq vanna ham ajralib ko'rinadi; mahsulot ortida yumshoq yorug'lik */
 .nx .pg {
   background:
-    radial-gradient(ellipse 58% 48% at 76% 36%, rgba(255,252,245,.95) 0%, rgba(255,252,245,0) 70%),
+    radial-gradient(ellipse 60% 40% at 50% 52%, rgba(255,252,245,.95) 0%, rgba(255,252,245,0) 70%),
     radial-gradient(ellipse 90% 60% at 10% 100%, rgba(201,162,74,.16), transparent 70%),
     linear-gradient(165deg, #f4ede1 0%, #e9dfcd 55%, #ddcfb7 100%);
 }
 .nx-num { color: rgba(110,85,40,.06); }
 .nx-foot { border-image: linear-gradient(90deg, rgba(160,124,50,.55), rgba(110,85,40,.12)) 1; }
+
+/* ---------- Juft (mahsulot) sahifalar: sushilka, duga va M rasmi sahifa o'rtasida ---------- */
+/* Sarlavha tepada to'liq kenglikda, rasm u bilan belgilar qatori orasidagi bo'sh joyning o'rtasida */
+.nx-text { width: 100%; }
+.pp-stage.nx-stage, .pp-stage.nx-stage.duga, .pp-stage.nx-stage:not(.duga) { position: relative; inset: auto; flex: 1; min-height: 0; width: 100%; height: auto; margin: 2cqw 0 2.4cqw; justify-content: center; align-items: center; }
+.nx-stage .pp-img, .nx-stage:not(.duga) .pp-img { max-width: 100%; max-height: 100%; }
+.nx-stage.duga .pp-img { max-width: 72%; }
