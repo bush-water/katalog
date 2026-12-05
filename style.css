@@ -562,3 +562,6 @@ body::after { background: rgba(247,196,31,.12); }
 .pp-stage.nx-stage, .pp-stage.nx-stage.duga, .pp-stage.nx-stage:not(.duga) { position: relative; inset: auto; flex: 1; min-height: 0; width: 100%; height: auto; margin: 2cqw 0 2.4cqw; justify-content: center; align-items: center; }
 .nx-stage .pp-img, .nx-stage:not(.duga) .pp-img { max-width: 100%; max-height: 100%; }
 .nx-stage.duga .pp-img { max-width: 72%; }
+
+/* Mahsulot kodi (BUSH01, BUSH02 …) — "Suvli sushilka" yozuvi oldida; raqam katta xira raqam bilan bir xil */
+.nx-code { display: inline-block; margin-right: 1.8cqw; padding: .5cqw 1.8cqw; border-radius: 99px; background: var(--navy); color: var(--yellow); font-weight: 900; letter-spacing: .08em; }
