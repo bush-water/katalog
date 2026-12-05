@@ -625,3 +625,6 @@ body::after { background: rgba(247,196,31,.12); }
 .spec .pg { padding-top: 2.4cqw; }
 .spec-box { margin: 0 2.4cqw; }
 .spec .pg > .spec-box + .nx-foot { margin-top: .8cqw; padding: 1.2cqw 0 2.2cqw; }
+/* Juft sahifa ramkasi kichikroq: butun kenglikni emas, mahsulot atrofini o'rab turadi */
+.pp-stage.nx-stage, .pp-stage.nx-stage.duga, .pp-stage.nx-stage:not(.duga) { align-self: center; width: auto; max-width: 100%; padding: 2.4cqw 6cqw; }
+.nx-stage.duga .pp-img { max-width: 100%; }
