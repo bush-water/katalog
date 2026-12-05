@@ -569,3 +569,14 @@ body::after { background: rgba(247,196,31,.12); }
 .nx-head .nx-kick { padding-left: 2.6cqw; border-left: .4cqw solid var(--yellow); line-height: 1.2; }
 .nx-head .nx-kick::after { display: none; }
 .nx-text { margin-top: 2cqw; }
+
+/* Juft sahifalar: sushilka, duga va M rasmi kattaroq — atrofdagi bo'sh joylar ixchamlandi, belgilar bitta qatorda */
+.nx-title { margin-top: 2cqw; }
+.nx-sub { margin-top: 1.4cqw; }
+.pp-stage.nx-stage, .pp-stage.nx-stage.duga, .pp-stage.nx-stage:not(.duga) { margin: .6cqw 0 1.2cqw; }
+.nx-stage .pp-img, .nx-stage:not(.duga) .pp-img { transform: none; }
+.pp-stage.nx-stage:hover .pp-img { transform: scale(1.03); }
+.nx-stage.duga .pp-img { max-width: 80%; }
+.nx-chips { flex-wrap: nowrap; gap: .8cqw; }
+.nx-chips span { font-size: 1.95cqw; padding: .8cqw 1.4cqw; white-space: nowrap; }
+.nx .sw { margin-top: 2cqw; }
