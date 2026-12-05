@@ -200,7 +200,7 @@ function product(key, p) {
     <img class="nx-logo" src="img/logo-light.webp" alt="BUSH">
     <div class="nx-num">${String(++productNo).padStart(2, '0')}</div>
     <div class="nx-text">
-      <div class="nx-kick"><b class="nx-code">BUSH${String(productNo).padStart(2, '0')}</b>${CAT[key]}</div>
+      <div class="nx-kick"><b class="nx-code">BUSH</b>${CAT[key]}</div>
       <h3 class="nx-title">${p.name}</h3>
       <p class="nx-sub">${p.text}</p>
       ${steel}
@@ -332,7 +332,7 @@ function mProduct() {
     <img class="nx-logo" src="img/logo-light.webp" alt="BUSH">
     <div class="nx-num">${String(++productNo).padStart(2, '0')}</div>
     <div class="nx-text">
-      <div class="nx-kick"><b class="nx-code">BUSH${String(productNo).padStart(2, '0')}</b>${CAT.suvli}</div>
+      <div class="nx-kick"><b class="nx-code">BUSH</b>${CAT.suvli}</div>
       <h3 class="nx-title">M shakl</h3>
       <p class="nx-sub">M shaklidagi suvli sushilka — ixcham va o‘ziga xos ko‘rinish.</p>
     </div>
