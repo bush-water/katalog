@@ -89,7 +89,7 @@ const I = {
 const icon = (n) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
 const qr = (text, level = 'M') => { const q = qrcode(0, level); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); };
 // Rasmlar yangilanganda IMG_V ni o'zgartiring — brauzer eski nusxani ko'rsatmasin
-const IMG_V = '20261205i';
+const IMG_V = '20261205j';
 const img = (src, alt, cls = '') => `<img class="${cls}" src="img/${src}.webp?v=${IMG_V}" alt="${alt}" loading="lazy" draggable="false">`;
 
 // ---- Sahifa shablonlari ----
@@ -487,8 +487,8 @@ function showVariant(page, s) {
   const pic = page.querySelector('.pp-img');
   pic.src = `img/p/${file}.webp?v=${IMG_V}`;
   // Sushilka bo'yi rasmda ham sezilsin: 40 sm pastroq, 100 sm to'liq balandlikda (dugalarda emas)
-  // M: bo'yi aniq nisbatda (52/78, 67/78, 78/78) — eni hammasida bir xil (46 sm), keng 52 sm kattaroq ko'rinib qolmasin
-  pic.style.maxHeight = s.slug.startsWith('d-') ? '' : s.slug === 'm' ? `${100 * parseInt(s.size, 10) / 78}%` : `${55 + 0.45 * parseInt(s.size, 10)}%`;
+  // M: 52 sm eng baland, 78 sm eng past (100%, 81%, 67%) — eni hammasida bir xil (46 sm)
+  pic.style.maxHeight = s.slug.startsWith('d-') ? '' : s.slug === 'm' ? `${100 * (130 - parseInt(s.size, 10)) / 78}%` : `${55 + 0.45 * parseInt(s.size, 10)}%`;
   document.querySelectorAll(`.sw[data-for="${s.base}"] button`).forEach((b) => {
     b.disabled = !colors[b.dataset.color];
     b.classList.toggle('on', b.dataset.color === s.color);
