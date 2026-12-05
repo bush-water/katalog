@@ -544,3 +544,14 @@ body::after { background: rgba(247,196,31,.12); }
 .bk-soc { position: relative; display: flex; align-items: center; gap: 1.6cqw; font-size: 3cqw; font-weight: 700; color: #e9d7a8; }
 .bk-soc .ic { width: 6.4cqw; height: 6.4cqw; padding: 1.4cqw; border-radius: 50%; color: #fff; background: var(--b); }
 .bk-soc span { margin-left: 1cqw; letter-spacing: .04em; }
+
+/* ---------- Mahsulot sahifalari (sushilka, duga, M): oq ham, qora ham emas — iliq qumrang fon ---------- */
+/* Xrom, qora va oltin sushilkalar ham, oq vanna ham ajralib ko'rinadi; mahsulot ortida yumshoq yorug'lik */
+.nx .pg {
+  background:
+    radial-gradient(ellipse 58% 48% at 76% 36%, rgba(255,252,245,.95) 0%, rgba(255,252,245,0) 70%),
+    radial-gradient(ellipse 90% 60% at 10% 100%, rgba(201,162,74,.16), transparent 70%),
+    linear-gradient(165deg, #f4ede1 0%, #e9dfcd 55%, #ddcfb7 100%);
+}
+.nx-num { color: rgba(110,85,40,.06); }
+.nx-foot { border-image: linear-gradient(90deg, rgba(160,124,50,.55), rgba(110,85,40,.12)) 1; }
