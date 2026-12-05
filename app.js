@@ -371,11 +371,10 @@ function back() {
   add(`
     <div class="cv-glow"></div>
     <div class="cv-frame"></div>
-    <img class="bk-logo" src="img/logo.webp" alt="BUSH Water Resistant">
+    <img class="bk-logo" src="img/logo-light.webp" alt="BUSH Water Resistant">
     <p class="bk-sl">Uy uchun ideal yechim!</p>
     <div class="bk-qr"><div class="qr">${qr('https://yoqubjonovbilol7-rgb.github.io/aloqa/')}</div><b>Aloqa</b></div>
-    <div class="bk-ph">${PHONES.join('<br>')}</div>
-    <div class="bk-soc">${CONTACTS.filter(([ic]) => ic !== 'phone' && ic !== 'wa').map(([ic, , , , c]) => `<i style="--b:${c}">${icon(ic)}</i>`).join('')}<span>bush_uz</span></div>`, 'cover back', true);
+    <div class="bk-ph">${PHONES.join('<br>')}</div>`, 'cover back', true);
 }
 
 // ---- Kitob tartibi (juft sahifalar soni: muqova va orqa muqova alohida turadi) ----
