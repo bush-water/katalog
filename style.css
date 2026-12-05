@@ -610,3 +610,22 @@ body::after { background: rgba(247,196,31,.12); }
 .spec-box { container-type: size; margin: 0 4cqw; }
 .spec .spec-frame { height: auto; width: min(100cqw, 80cqh); max-width: none; align-self: center; }
 .spec-frame .spec-img { object-fit: contain; }
+
+/* Muqova: to'q ko'k o'rniga ichki sahifalardagi kabi iliq qumrang fon — sushilkalar (nikel, oltin, mokriy) yorqin ko'rinadi */
+.cover .pg {
+  color: var(--navy);
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 70%, rgba(255,252,245,.95) 0%, rgba(255,252,245,0) 70%),
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(201,162,74,.18), transparent 70%),
+    linear-gradient(170deg, #f4ede1 0%, #e9dfcd 55%, #d9c9ae 100%);
+}
+.cv-frame { border-color: rgba(176,127,34,.6); }
+.cv-frame::before { border-color: rgba(176,127,34,.3); }
+.cv-logo { mix-blend-mode: normal; width: 30cqw; margin: 1cqw 0 3.4cqw; }
+.cover .cv-year { margin-top: 0; }
+.cv-year { color: #9a7632; }
+.cv-title { color: var(--navy); text-shadow: none; }
+.cv-title span { background: linear-gradient(180deg, #e6b94a 0%, #c3922c 50%, #8a6116 100%); -webkit-background-clip: text; background-clip: text; }
+.cv-sub { color: #8a6a2c; }
+.cover .cv-stage img { filter: drop-shadow(0 2.4cqw 2.2cqw rgba(60,50,30,.3)); }
+.cv-feats span { color: var(--navy); background: #fff; border-color: rgba(176,127,34,.45); box-shadow: 0 .5cqw 1.4cqw rgba(110,85,40,.1); }

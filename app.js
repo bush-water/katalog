@@ -103,7 +103,7 @@ function cover() {
   add(`
     <div class="cv-glow"></div>
     <div class="cv-frame"></div>
-    <img class="cv-logo" src="img/logo.webp" alt="BUSH Water Resistant">
+    <img class="cv-logo" src="img/logo-light.webp" alt="BUSH Water Resistant">
     <div class="cv-year">Mahsulotlar katalogi</div>
     <h1 class="cv-title">Sochiq<br><span>quritgichlar</span></h1>
     <p class="cv-sub">va vanna dugalari</p>
