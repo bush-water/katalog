@@ -179,7 +179,7 @@ function product(key, p) {
   const unit = key === 'duga' ? 'sm' : `× ${p.eni} sm`;
   // Ikki xil po'latli model: 304/201 almashtirgich (ranglar va o'lchamlar AVAIL dan olinadi)
   const steel = p.alt
-    ? `<div class="st" role="group" aria-label="Po‘lat turi">${[[p.steel, p.slug], [p.alt.steel, p.alt.slug]].map(([s, slug], k) => `<button class="${k ? '' : 'on'}" data-slug="${slug}">${s}</button>`).join('')}<span>zanglamas po‘lat</span></div>`
+    ? `<div class="st" role="group" aria-label="Po‘lat turi">${[[p.steel, p.slug], [p.alt.steel, p.alt.slug]].map(([s, slug], k) => `<button class="${k ? '' : 'on'}" data-slug="${slug}">${s}</button>`).join('')}</div>`
     : ''; // bitta po'latli modelda po'lat pastdagi belgilar qatorida ko'rsatiladi
   // Barcha ranglardagi o'lchamlar (ba'zi rang faqat 60/80/100 da bo'ladi — u tugmalar o'chib turadi)
   const all = [...new Set(Object.values(AVAIL[p.slug]).flat())].sort(bySize);
