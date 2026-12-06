@@ -374,7 +374,7 @@ function back() {
     <div class="cv-frame"></div>
     <img class="bk-logo" src="img/logo-light.webp" alt="BUSH Water Resistant">
     <p class="bk-sl">Uy uchun ideal yechim!</p>
-    <div class="bk-qr"><div class="qr">${qr('https://yoqubjonovbilol7-rgb.github.io/aloqa/')}</div><b>Aloqa</b></div>
+    <div class="bk-qr"><div class="qr">${qr('https://yoqubjonovbilol7-rgb.github.io/aloqa/')}</div><b>Biz bilan aloqa</b></div>
     <div class="bk-ph">${PHONES.join('<br>')}</div>`, 'cover back', true);
 }
 
