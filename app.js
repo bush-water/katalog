@@ -89,7 +89,7 @@ const I = {
 const icon = (n) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
 const qr = (text, level = 'M') => { const q = qrcode(0, level); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); };
 // Rasmlar yangilanganda IMG_V ni o'zgartiring — brauzer eski nusxani ko'rsatmasin
-const IMG_V = '20261205v';
+const IMG_V = '20261206a';
 const img = (src, alt, cls = '') => `<img class="${cls}" src="img/${src}.webp?v=${IMG_V}" alt="${alt}" loading="lazy" draggable="false">`;
 
 // ---- Sahifa shablonlari ----
@@ -109,7 +109,7 @@ function cover() {
     <p class="cv-sub">va vanna dugalari</p>
     <div class="cv-stage">
       <i class="cv-floor"></i>
-      ${img('8-qirra-nikel', '8 qirra Nikel', 'cv-l')}
+      ${img('8-qirra-nikel-100', '8 qirra Nikel 100 sm', 'cv-l')}
       ${img('aval-mokriy', 'Aval Mokriy', 'cv-r')}
       ${img('dumaloq-mat-gold', 'Dumaloq Mat Gold', 'cv-c')}
     </div>
