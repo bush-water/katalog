@@ -41,7 +41,7 @@ const S3 = ['60', '80', '100'];
 
 const PRODUCTS = {
   suvli: [
-    { slug: 'dumaloq', name: 'Dumaloq', steel: '304 SUS', eni: 46, sizes: S7, colors: ALL, text: 'Klassik dumaloq narvonlar — har qanday vannaxonaga mos keladi.' },
+    { slug: 'dumaloq', name: 'Dumaloq', steel: '304 SUS', alt: { slug: 'dumaloq-201', steel: '201 SUS' }, eni: 46, sizes: S7, colors: ALL, text: 'Klassik dumaloq narvonlar — har qanday vannaxonaga mos keladi.' },
     { slug: 'kvadrat', name: 'Kvadrat', steel: '304 SUS', eni: 46, sizes: S3, colors: ALL, text: 'Qat’iy to‘g‘ri chiziqlar — zamonaviy minimalizm uchun.' },
     { slug: 'tekis', name: 'Tekis', steel: '304 SUS', eni: 46, sizes: S7, colors: ALL, text: 'Tekis narvonlar — sodda, nafis va har doim zamonaviy.' },
     { slug: 'aval', name: 'Aval', steel: '304 SUS', eni: 46, sizes: S7, colors: ALL, text: 'Yoysimon narvonlar — yumshoq chiziqlar vannaxonaga nafislik beradi.' },
@@ -89,7 +89,7 @@ const I = {
 const icon = (n) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
 const qr = (text, level = 'M') => { const q = qrcode(0, level); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); };
 // Rasmlar yangilanganda IMG_V ni o'zgartiring — brauzer eski nusxani ko'rsatmasin
-const IMG_V = '20261206t';
+const IMG_V = '20261206u';
 const img = (src, alt, cls = '') => `<img class="${cls}" src="img/${src}.webp?v=${IMG_V}" alt="${alt}" loading="lazy" draggable="false">`;
 
 // ---- Sahifa shablonlari ----
