@@ -148,7 +148,7 @@ function adGold() {
     <div class="ad-gold-stage">
       ${img('8-qirra-nikel-100', '8 qirra Nikel', 'g1')}
       ${img('dumaloq-qora', 'Dumaloq Qora', 'g2')}
-      ${img('kvadrat-mokriy', 'Kvadrat Mokriy', 'g3')}
+      ${img('aval-mokriy', 'Aval Mokriy', 'g3')}
     </div>
     <div class="ad-colors">${ALL.map((c) => `<span><i style="background:${COLORS[c][1]}"></i>${COLORS[c][0]}</span>`).join('')}</div>
     <a class="ad-btn" href="${SITE}" target="_blank" rel="noopener">Hoziroq buyurtma bering →</a>`, 'ad ad-dark');
