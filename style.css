@@ -577,12 +577,16 @@ body::after { background: rgba(247,196,31,.12); }
 .nx-chips span { font-size: 1.95cqw; padding: .8cqw 1.4cqw; white-space: nowrap; }
 .nx .sw { margin-top: 2cqw; }
 
-/* Juft sahifalar: sushilka, duga va M rasmi bir xil ramkada — oq-krem karta, oltinrang chegara */
+/* Juft sahifalar: sushilka, duga va M rasmi bir xil ramkada — #A8BFC0 och moviy-yashil karta (nikel, qora, mokriy, oltin va oq vanna ham ajralib turadi), oltinrang chegara */
 .pp-stage.nx-stage, .pp-stage.nx-stage.duga, .pp-stage.nx-stage:not(.duga) {
   padding: 2.4cqw; border-radius: 3cqw; overflow: hidden; margin: 1.8cqw 0 1.8cqw;
-  background: radial-gradient(ellipse 70% 60% at 50% 45%, #fff 0%, #fbf8f2 60%, #f3ede2 100%);
-  border: .35cqw solid rgba(201,162,74,.55);
-  box-shadow: 0 1.4cqw 3.4cqw rgba(110,85,40,.14), inset 0 0 0 .6cqw rgba(255,255,255,.7);
+  /* o'rtasi yorug'roq #35465C fon + yaltiroq oltin gradient chegara */
+  background:
+    radial-gradient(ellipse 75% 65% at 50% 42%, #4a5f7a 0%, #35465c 62%, #29374a 100%) padding-box,
+    linear-gradient(135deg, #f6e3a4 0%, #c9a24a 28%, #8a6420 50%, #d8b25a 72%, #f6e3a4 100%) border-box;
+  border: .6cqw solid transparent;
+  box-shadow: 0 1.6cqw 3.8cqw rgba(60,50,30,.22), 0 .3cqw .8cqw rgba(60,50,30,.12),
+    inset 0 0 0 .5cqw rgba(255,255,255,.18), inset 0 0 0 .75cqw rgba(201,162,74,.45), inset 0 .6cqw 2.4cqw rgba(255,255,255,.25);
 }
 .nx-stage .pp-img { filter: drop-shadow(0 1.6cqw 1.6cqw rgba(60,50,30,.22)); }
 
@@ -628,3 +632,32 @@ body::after { background: rgba(247,196,31,.12); }
 /* Juft sahifa ramkasi kichikroq: butun kenglikni emas, mahsulot atrofini o'rab turadi */
 .pp-stage.nx-stage, .pp-stage.nx-stage.duga, .pp-stage.nx-stage:not(.duga) { align-self: center; width: auto; max-width: 100%; padding: 2.4cqw 6cqw; }
 .nx-stage.duga .pp-img { max-width: 100%; }
+/* Chiroyli ramka: #2F5D3F to'q yashil (foydalanuvchi so'radi), mahsulot ortida yumshoq yorug'lik (spot), ramka ichida nozik oltin chiziq */
+.pp-stage.nx-stage, .pp-stage.nx-stage.duga, .pp-stage.nx-stage:not(.duga) {
+  background:
+    radial-gradient(ellipse 55% 45% at 50% 46%, rgba(120,185,140,.32) 0%, rgba(120,185,140,0) 100%) padding-box,
+    radial-gradient(ellipse 90% 80% at 50% 40%, #3c7150 0%, #2f5d3f 55%, #22452e 100%) padding-box,
+    linear-gradient(135deg, #f6e3a4 0%, #c9a24a 28%, #8a6420 50%, #d8b25a 72%, #f6e3a4 100%) border-box;
+  box-shadow: 0 1.8cqw 4cqw rgba(30,40,60,.28), 0 .3cqw .8cqw rgba(30,40,60,.14),
+    inset 0 0 0 .9cqw rgba(47,93,63,1), inset 0 0 0 1.05cqw rgba(232,200,120,.6), inset 0 0 4cqw rgba(0,25,10,.3);
+}
+/* to'q fonda quyuq soya — mahsulot fondan ko'tarilib turadi */
+.nx-stage .pp-img { filter: drop-shadow(0 1.4cqw 1.6cqw rgba(0,20,8,.5)); }
+/* O'ng sahifa varag'i ham chapdagi kabi yaltiroq oltin chegarada */
+.spec-frame {
+  border: .6cqw solid transparent;
+  background: linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(135deg, #f6e3a4 0%, #c9a24a 28%, #8a6420 50%, #d8b25a 72%, #f6e3a4 100%) border-box;
+  box-shadow: 0 1.8cqw 4cqw rgba(60,50,30,.22), 0 .3cqw .8cqw rgba(60,50,30,.12);
+}
+/* Po'lat turlari sahifasi: sushilka kartochkalari ham boshqa ramkalardek to'q yashil, oltin chegarali */
+.steel-img figure {
+  border: .45cqw solid transparent;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 45%, rgba(120,185,140,.32) 0%, rgba(120,185,140,0) 100%) padding-box,
+    radial-gradient(ellipse 90% 80% at 50% 40%, #3c7150 0%, #2f5d3f 55%, #22452e 100%) padding-box,
+    linear-gradient(135deg, #f6e3a4 0%, #c9a24a 28%, #8a6420 50%, #d8b25a 72%, #f6e3a4 100%) border-box;
+  box-shadow: 0 1.4cqw 3cqw rgba(30,40,30,.22), inset 0 0 0 .5cqw rgba(47,93,63,1), inset 0 0 0 .65cqw rgba(232,200,120,.55);
+}
+.steel-img img { filter: drop-shadow(0 1.4cqw 1.6cqw rgba(0,20,8,.5)); }
+.steel-img figcaption { color: #f1e3b0; }
