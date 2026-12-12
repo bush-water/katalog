@@ -433,10 +433,8 @@ const pf = new St.PageFlip(book, {
 pf.loadFromHTML(book.querySelectorAll('.page'));
 book.style.minWidth = ''; // PageFlip minWidth'ni CSS min-width qilib ham qo'yadi — telefonda ekrandan chiqib ketmasin
 
-const counter = document.getElementById('counter');
 const total = pf.getPageCount();
 function update(i) {
-  counter.textContent = `${i + 1} / ${total}`;
   document.body.classList.toggle('at-start', i === 0);
   document.body.classList.toggle('at-end', i >= total - 1);
   const wide = pf.getOrientation() === 'landscape';
@@ -456,20 +454,8 @@ const start = Math.max(0, Math.min(total - 1, (parseInt(location.hash.slice(1), 
 if (start) pf.turnToPage(start);
 update(start);
 
-document.getElementById('prev').onclick = () => pf.flipPrev();
-document.getElementById('next').onclick = () => pf.flipNext();
 document.getElementById('side-prev').onclick = () => pf.flipPrev();
 document.getElementById('side-next').onclick = () => pf.flipNext();
-document.getElementById('first').onclick = () => pf.flip(0);
-document.getElementById('toc').onclick = () => pf.flip(2);
-document.getElementById('fs').onclick = () => {
-  if (document.fullscreenElement) {
-    void document.exitFullscreen().catch(() => {});
-  } else {
-    const request = document.documentElement.requestFullscreen?.();
-    if (request) void request.catch(() => {});
-  }
-};
 document.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowRight') pf.flipNext();
   if (e.key === 'ArrowLeft') pf.flipPrev();
@@ -537,12 +523,11 @@ document.addEventListener('click', (e) => {
   if (go) pf.flip(+go.dataset.go);
 });
 
-// Aloqa oynasi: ☎ tugmasi yoki #aloqa bilan ochiladi — 39-sahifadagi bitta QR. print.html da bu oyna yo'q.
+// Aloqa oynasi: #aloqa bilan ochiladi — 39-sahifadagi bitta QR. print.html da bu oyna yo'q.
 const ct = document.getElementById('ct');
 if (ct) {
   document.getElementById('ct-qr').innerHTML = qr(CONTACT_QR, CONTACT_URL ? 'M' : 'L'); // 39-sahifadagi bilan bir xil QR
   const show = (on) => { ct.hidden = !on; };
-  document.getElementById('contact').onclick = () => show(true);
   document.getElementById('ct-x').onclick = () => show(false);
   ct.addEventListener('click', (e) => { if (e.target === ct) show(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') show(false); });
