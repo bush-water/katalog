@@ -666,3 +666,8 @@ body::after { background: rgba(247,196,31,.12); }
   .stage { padding: 4px 8px 64px; }
   .book-wrap { width: min(100%, calc((100dvh - 120px) * .7071)); }
 }
+/* Telefonda faqat ← → tugmalari: pastki panel yashiriladi, strelkalar uning o'rniga tushadi */
+@media (max-width: 640px) {
+  .ctrl { display: none; }
+  .side { bottom: 12px; }
+}
