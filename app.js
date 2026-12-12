@@ -419,15 +419,19 @@ if (tocList) tocList.innerHTML = toc.map(([t, n]) => `<li><button data-go="${n}"
 /** @type {any} */
 let St = Reflect.get(globalThis, 'St');
 
+// Telefon tik turganda bitta bet butun eniga chiqadi (ikki bet yonma-yon juda mayda bo'lardi)
+const phone = matchMedia('(max-width: 640px) and (orientation: portrait)').matches;
 const pf = new St.PageFlip(book, {
   // A4 nisbati: 210 × 297 mm
   width: 420, height: 594, size: 'stretch',
-  minWidth: 120, maxWidth: 1000, minHeight: 170, maxHeight: 1414,
-  showCover: true, usePortrait: false, maxShadowOpacity: 0.45, // telefonda ham ikki sahifali ochiq kitob
+  // telefonda minWidth bir betli rejimga o'tish chegarasi: kitob eni < 2 × minWidth bo'lsa — bitta bet
+  minWidth: phone ? 400 : 120, maxWidth: 1000, minHeight: 170, maxHeight: 1414,
+  showCover: true, usePortrait: phone, maxShadowOpacity: 0.45,
   mobileScrollSupport: false, flippingTime: 800, drawShadow: true,
   useMouseEvents: false, // sahifani bosib/sudrab varaqlash o'chiq — faqat ← → tugmalari (rang/o'lcham bosilganda varaqlanmasin)
 });
 pf.loadFromHTML(book.querySelectorAll('.page'));
+book.style.minWidth = ''; // PageFlip minWidth'ni CSS min-width qilib ham qo'yadi — telefonda ekrandan chiqib ketmasin
 
 const counter = document.getElementById('counter');
 const total = pf.getPageCount();
