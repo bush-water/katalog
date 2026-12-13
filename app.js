@@ -32,8 +32,8 @@ const CONTACT_QR = CONTACT_URL || ['BEGIN:VCARD', 'VERSION:3.0', 'N:;BUSH;;;', '
 const COLORS = {
   'nikel': ['Nikel', 'linear-gradient(135deg,#f4f6f8,#aab1ba 55%,#e9ecef)'],
   'qora': ['Qora', 'linear-gradient(135deg,#3a3a3d,#0f0f10)'],
-  'mokriy': ['Mokriy', 'linear-gradient(135deg,#8a8a8a,#505050 55%,#2e2e2e)'], // to'q kulrang
-  'mat-gold': ['Mat Gold', 'linear-gradient(135deg,#c9bd84,#8a7a4b 55%,#574923)'], // antik cho'tkalangan oltin, sal to'qroq (asosiy rang #948351 × 0.93)
+  'mokriy': ['Mokriy', 'linear-gradient(135deg,#727a7f,#52555a 55%,#35393b)'], // asfalt kulrang — foydalanuvchi surati (photo_2026-12-13_19-02-04)
+  'mat-gold': ['Mat Gold', 'linear-gradient(135deg,#e8dea6,#9e8e5a 55%,#6f5f33)'], // foydalanuvchi surati (photo_2026-12-13_19-01-59)
 };
 const ALL = ['nikel', 'qora', 'mokriy', 'mat-gold'];
 const S7 = ['40', '50', '60', '70', '80', '90', '100'];
@@ -89,7 +89,7 @@ const I = {
 const icon = (n) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
 const qr = (text, level = 'M') => { const q = qrcode(0, level); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); };
 // Rasmlar yangilanganda IMG_V ni o'zgartiring — brauzer eski nusxani ko'rsatmasin
-const IMG_V = '20261213b';
+const IMG_V = '20261213c';
 const img = (src, alt, cls = '') => `<img class="${cls}" src="img/${src}.webp?v=${IMG_V}" alt="${alt}" loading="lazy" draggable="false">`;
 
 // ---- Sahifa shablonlari ----
