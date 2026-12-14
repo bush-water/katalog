@@ -660,3 +660,10 @@ body::after { background: rgba(247,196,31,.12); }
 @media (max-width: 640px) {
   .side { bottom: 12px; }
 }
+/* Kvadrat (suvli va elektr): qora, mokriy, mat gold — mahsulot ortidagi oq yorug'lik (spot) olib tashlandi; nikel o'zgarmaydi */
+.pp-stage.nx-stage[data-base="kvadrat"]:not([data-color="nikel"]),
+.pp-stage.nx-stage[data-base="e-kvadrat"]:not([data-color="nikel"]) {
+  background:
+    #2f5d3f padding-box,
+    linear-gradient(135deg, #f6e3a4 0%, #c9a24a 28%, #8a6420 50%, #d8b25a 72%, #f6e3a4 100%) border-box;
+}
