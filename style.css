@@ -660,5 +660,3 @@ body::after { background: rgba(247,196,31,.12); }
 @media (max-width: 640px) {
   .side { bottom: 12px; }
 }
-/* Mokriy (asfalt kulrang) to'q yashil fonga singib ketmasin: sushilka atrofida iliq och hoshiya + yumshoq yorug'lik */
-.nx-stage[data-color="mokriy"] .pp-img { filter: drop-shadow(0 0 .1cqw rgba(250,245,228,.8)) drop-shadow(0 0 .7cqw rgba(250,245,228,.16)) drop-shadow(0 1.4cqw 1.6cqw rgba(0,20,8,.45)); }
