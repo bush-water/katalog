@@ -651,10 +651,12 @@ body::after { background: rgba(247,196,31,.12); }
 }
 .steel-img img { filter: drop-shadow(0 1.4cqw 1.6cqw rgba(0,20,8,.5)); }
 .steel-img figcaption { color: #f1e3b0; }
-/* Telefon tik: ikki bet yonma-yon, ekran eniga to'liq */
+/* Telefon tik: katalog 90° burilgan — ikki bet yonma-yon ekranning butun bo'yiga katta chiqadi */
 @media (max-width: 640px) and (orientation: portrait) {
-  .stage { padding: 4px 8px 64px; }
-  .book-wrap { width: 100%; }
+  .stage { padding: 0 0 64px; justify-content: center; align-items: center; }
+  .book-wrap { flex: none; width: min(calc(100dvh - 150px), calc(100vw * 1.4141 - 28px)); transform: rotate(90deg); }
+  .book-wrap.front { transform: rotate(90deg) translateX(-25%); }
+  .book-wrap.back { transform: rotate(90deg) translateX(25%); }
 }
 /* Telefonda ← → tugmalari pastki burchaklarda */
 @media (max-width: 640px) {
