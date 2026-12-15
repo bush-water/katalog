@@ -419,8 +419,8 @@ if (tocList) tocList.innerHTML = toc.map(([t, n]) => `<li><button data-go="${n}"
 /** @type {any} */
 let St = Reflect.get(globalThis, 'St');
 
-// Telefon tik turganda bitta bet butun eniga chiqadi (ikki bet yonma-yon juda mayda bo'lardi)
-const phone = matchMedia('(max-width: 640px) and (orientation: portrait)').matches;
+// Telefonda ham ikki bet yonma-yon (kompyuterdagidek) — foydalanuvchi so'radi
+const phone = false;
 const pf = new St.PageFlip(book, {
   // A4 nisbati: 210 × 297 mm
   width: 420, height: 594, size: 'stretch',

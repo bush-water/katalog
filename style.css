@@ -651,10 +651,10 @@ body::after { background: rgba(247,196,31,.12); }
 }
 .steel-img img { filter: drop-shadow(0 1.4cqw 1.6cqw rgba(0,20,8,.5)); }
 .steel-img figcaption { color: #f1e3b0; }
-/* Telefon tik: bitta bet (A4: 210 / 297) butun eniga — ikki betli yoyilma o'rniga */
+/* Telefon tik: ikki bet yonma-yon, ekran eniga to'liq */
 @media (max-width: 640px) and (orientation: portrait) {
   .stage { padding: 4px 8px 64px; }
-  .book-wrap { width: min(100%, calc((100dvh - 120px) * .7071)); }
+  .book-wrap { width: 100%; }
 }
 /* Telefonda ← → tugmalari pastki burchaklarda */
 @media (max-width: 640px) {
