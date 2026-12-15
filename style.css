@@ -670,3 +670,9 @@ body::after { background: rgba(247,196,31,.12); }
     #2f5d3f padding-box,
     linear-gradient(135deg, #f6e3a4 0%, #c9a24a 28%, #8a6420 50%, #d8b25a 72%, #f6e3a4 100%) border-box;
 }
+/* Telefon (tik, katalog burilgan): ← → tugmalari ham 90° burilgan — oldingi tepada, keyingi pastda (kitob yo'nalishiga mos) */
+@media (max-width: 640px) and (orientation: portrait) {
+  .side, .side:hover { left: 50%; right: auto; transform: translateX(-50%) rotate(90deg); }
+  .side-l { top: 60px; bottom: auto; }
+  .side-r { top: auto; bottom: 12px; }
+}
