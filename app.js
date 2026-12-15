@@ -421,6 +421,16 @@ let St = Reflect.get(globalThis, 'St');
 
 // Telefonda ham ikki bet yonma-yon (kompyuterdagidek) — foydalanuvchi so'radi
 const phone = false;
+// Telefon tik: 1100px kitobni burib, ekranga sig'adigan qilib kichraytirish koeffitsienti
+const tall = matchMedia('(max-width: 640px) and (orientation: portrait)');
+function fitPhone() {
+  const w = document.querySelector('.book-wrap');
+  if (!w) return;
+  if (tall.matches) w.style.setProperty('--k', Math.min((innerHeight - 120) / 1100, innerWidth * 1.4141 / 1100));
+  else w.style.removeProperty('--k');
+}
+fitPhone();
+addEventListener('resize', fitPhone);
 const pf = new St.PageFlip(book, {
   // A4 nisbati: 210 × 297 mm
   width: 420, height: 594, size: 'stretch',

@@ -1,3 +1,4 @@
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 :root {
   --navy: #13235b;
   --navy-2: #0d1838;
@@ -654,10 +655,12 @@ body::after { background: rgba(247,196,31,.12); }
 /* Telefon tik: katalog 90° burilgan — ikki bet yonma-yon ekranning butun bo'yiga katta chiqadi */
 @media (max-width: 640px) and (orientation: portrait) {
   .stage { padding: 0; justify-content: center; align-items: center; }
-  .book-wrap { flex: none; width: min(calc(100dvh - 120px), calc(100vw * 1.4141)); transform: rotate(90deg); }
-  .book { filter: none; } /* soya joy egallamasin — kitob ekran eniga to'liq */
-  .book-wrap.front { transform: rotate(90deg) translateX(-25%); }
-  .book-wrap.back { transform: rotate(90deg) translateX(25%); }
+  /* kitob kompyuterdagidek katta o'lchamda chiziladi, keyin ekranga moslab kichraytiriladi (--k ni app.js hisoblaydi) —
+     shunda mayda yozuvlarni telefon brauzeri o'zicha kattalashtirmaydi va kartochkalardan chiqib ketmaydi */
+  .book-wrap { flex: none; width: 1100px; transform: rotate(90deg) scale(var(--k, .5)); }
+  .book { filter: none; }
+  .book-wrap.front { transform: rotate(90deg) scale(var(--k, .5)) translateX(-25%); }
+  .book-wrap.back { transform: rotate(90deg) scale(var(--k, .5)) translateX(25%); }
 }
 /* Telefonda ← → tugmalari pastki burchaklarda */
 @media (max-width: 640px) {
