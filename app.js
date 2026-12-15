@@ -493,8 +493,24 @@ function showVariant(page, s) {
 }
 document.querySelectorAll('.pp-stage[data-base]').forEach((st) => showVariant(st.closest('.pg'), st.dataset));
 
+// Sushilka rasmini bosganda — butun ekranga katta rasm bo'lib ochiladi (telefonda burilmagan holda)
+const lb = document.createElement('div');
+lb.className = 'lb'; lb.hidden = true;
+lb.innerHTML = '<button class="lb-x" aria-label="Yopish">&#x2715;</button><img alt="">';
+document.body.appendChild(lb);
+const lbImg = lb.querySelector('img');
+const lbShow = (on, src = '', alt = '', spec = false) => {
+  if (on) { lbImg.src = src; lbImg.alt = alt; lb.classList.toggle('spec', spec); }
+  lb.hidden = !on;
+};
+lb.addEventListener('click', () => lbShow(false));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lbShow(false); });
+const ZOOM = '.pp-img, .spec-img, .cv-stage img, .ad-gold-stage img, .pt-stage img';
+
 // Kitob ichidagi tugmalar: rang, po'lat, o'lcham va mundarija
 document.addEventListener('click', (e) => {
+  const z = e.target.closest(ZOOM);
+  if (z && !lb.contains(z)) { lbShow(true, z.currentSrc || z.src, z.alt, z.classList.contains('spec-img')); return; }
   // 201 varag'idagi rang tugmasi — faqat shu varaqni almashtiradi
   const sp = e.target.closest('.sw-spec button');
   if (sp) {
