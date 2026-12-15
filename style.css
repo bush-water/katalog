@@ -654,7 +654,8 @@ body::after { background: rgba(247,196,31,.12); }
 /* Telefon tik: katalog 90° burilgan — ikki bet yonma-yon ekranning butun bo'yiga katta chiqadi */
 @media (max-width: 640px) and (orientation: portrait) {
   .stage { padding: 0 0 64px; justify-content: center; align-items: center; }
-  .book-wrap { flex: none; width: min(calc(100dvh - 150px), calc(100vw * 1.4141 - 28px)); transform: rotate(90deg); }
+  .book-wrap { flex: none; width: min(calc(100dvh - 130px), calc(100vw * 1.4141 - 6px)); transform: rotate(90deg); }
+  .book { filter: none; } /* soya joy egallamasin — kitob ekran eniga to'liq */
   .book-wrap.front { transform: rotate(90deg) translateX(-25%); }
   .book-wrap.back { transform: rotate(90deg) translateX(25%); }
 }
