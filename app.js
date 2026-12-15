@@ -505,7 +505,7 @@ const lbShow = (on, src = '', alt = '', spec = false) => {
 };
 lb.addEventListener('click', () => lbShow(false));
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lbShow(false); });
-const ZOOM = '.pp-img, .spec-img, .cv-stage img, .ad-gold-stage img, .pt-stage img';
+const ZOOM = '.pp-img, .spec-img'; // faqat sushilka sahifalari (muqova va reklama rasmlari ochilmaydi)
 
 // Kitob ichidagi tugmalar: rang, po'lat, o'lcham va mundarija
 document.addEventListener('click', (e) => {

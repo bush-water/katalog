@@ -682,7 +682,7 @@ body::after { background: rgba(247,196,31,.12); }
 .bar { display: none; }
 
 /* Sushilka rasmini kattalashtirish oynasi */
-.pp-img, .spec-img, .cv-stage img, .ad-gold-stage img, .pt-stage img { cursor: zoom-in; }
+.pp-img, .spec-img { cursor: zoom-in; }
 .lb { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 56px 12px 24px;
   background: radial-gradient(ellipse at 50% 45%, #3b6b4b 0%, #24452f 70%, #17301f 100%); cursor: zoom-out; animation: lbIn .2s ease; }
 .lb.spec { background: #0b1230; }
