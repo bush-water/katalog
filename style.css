@@ -29,8 +29,8 @@ a { color: inherit; text-decoration: none; }
 .bar-cta { margin-left: auto; background: var(--yellow); color: var(--navy-2); font-weight: 800; font-size: 14px; padding: 10px 18px; border-radius: 999px; box-shadow: 0 6px 20px rgba(247,196,31,.3); transition: transform .2s; }
 .bar-cta:hover { transform: translateY(-2px); }
 
-.stage { flex: 1; display: flex; align-items: center; justify-content: center; padding: 4px 12px 10px; overflow: hidden; }
-.book-wrap { width: min(100%, calc((100dvh - 66px) * 1.4141)); /* ikki A4 bet yonma-yon: 2 × 210 / 297 */ transition: transform .7s ease; }
+.stage { flex: 1; display: flex; align-items: center; justify-content: center; padding: 12px 12px 10px; overflow: hidden; }
+.book-wrap { width: min(100%, calc((100dvh - 20px) * 1.4141)); /* ikki A4 bet yonma-yon: 2 × 210 / 297 */ transition: transform .7s ease; }
 /* Yopiq kitob: muqova ekran o'rtasida turadi (StPageFlip uni o'ng yarmiga qo'yadi) */
 .book-wrap.front { transform: translateX(-25%); }
 .book-wrap.back { transform: translateX(25%); }
@@ -251,7 +251,7 @@ a { color: inherit; text-decoration: none; }
   .bar-cta { font-size: 13px; padding: 9px 14px; }
   .hint { display: none; }
   .stage { padding-bottom: 64px; }
-  .book-wrap { width: min(100%, calc((100dvh - 120px) * 1.4141)); }
+  .book-wrap { width: min(100%, calc((100dvh - 74px) * 1.4141)); }
 }
 
 /* Fon: sekin suzuvchi iliq yorug'lik dog'lari */
@@ -654,7 +654,7 @@ body::after { background: rgba(247,196,31,.12); }
 /* Telefon tik: katalog 90° burilgan — ikki bet yonma-yon ekranning butun bo'yiga katta chiqadi */
 @media (max-width: 640px) and (orientation: portrait) {
   .stage { padding: 0 0 64px; justify-content: center; align-items: center; }
-  .book-wrap { flex: none; width: min(calc(100dvh - 130px), calc(100vw * 1.4141 - 6px)); transform: rotate(90deg); }
+  .book-wrap { flex: none; width: min(calc(100dvh - 80px), calc(100vw * 1.4141 - 6px)); transform: rotate(90deg); }
   .book { filter: none; } /* soya joy egallamasin — kitob ekran eniga to'liq */
   .book-wrap.front { transform: rotate(90deg) translateX(-25%); }
   .book-wrap.back { transform: rotate(90deg) translateX(25%); }
@@ -673,6 +673,9 @@ body::after { background: rgba(247,196,31,.12); }
 /* Telefon (tik, katalog burilgan): ← → tugmalari ham 90° burilgan — oldingi tepada, keyingi pastda (kitob yo'nalishiga mos) */
 @media (max-width: 640px) and (orientation: portrait) {
   .side, .side:hover { left: 50%; right: auto; transform: translateX(-50%) rotate(90deg); }
-  .side-l { top: 60px; bottom: auto; }
+  .side-l { top: 12px; bottom: auto; }
   .side-r { top: auto; bottom: 12px; }
 }
+
+/* Yuqoridagi logotipli oq chiziq olib tashlandi — katalog bo'shagan joyni egallaydi */
+.bar { display: none; }
