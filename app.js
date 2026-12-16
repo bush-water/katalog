@@ -48,16 +48,15 @@ const PRODUCTS = {
     { slug: 'tekis', name: 'Tekis', steel: '304 SUS', eni: 46, sizes: S7, colors: ALL, text: 'Tekis narvonlar — sodda, nafis va har doim zamonaviy.' },
     { slug: 'aval', name: 'Aval', steel: '304 SUS', eni: 46, sizes: S7, colors: ALL, text: 'Yoysimon narvonlar — yumshoq chiziqlar vannaxonaga nafislik beradi.' },
     { slug: '8-qirra', name: '8 qirra', steel: '304 SUS', eni: 46, sizes: S7, colors: ALL, text: 'Narvonlari uchidan bukilgan — mustahkam va zamonaviy ko‘rinish.' },
-    { slug: 'tortburchak', name: '32×19', steel: '304 SUS', eni: 46, sizes: S3, colors: ALL, text: 'Profil o‘lchami 32×19 mm — mustahkam va salobatli ko‘rinish.' },
   ],
   elektr: [
     { slug: 'e-dumaloq', name: 'Dumaloq', steel: '304 SUS', eni: 49, sizes: S3, colors: ALL, text: 'Elektr tarmog‘iga ulanadi — isitish o‘chiq paytda ham sochiq doim quruq.' },
     { slug: 'e-kvadrat', name: 'Kvadrat', steel: '304 SUS', eni: 49, sizes: S3, colors: ALL, text: 'Kvadrat narvonli elektr sushilka — yil bo‘yi issiq va quruq.' },
   ],
   duga: [
-    { slug: 'd-aval', name: 'Aval', steel: '304 SUS', sizes: ['80×80', '90×90', '100×100', '110×110', '120×120', '130×130', '140×140', '150×150'], colors: ['nikel'], text: 'Burchak vannalar uchun silliq yoysimon duga.' },
-    { slug: 'd-ugil', name: 'Burchakli (L)', steel: '304 SUS', sizes: ['80×80', '100×100', '120×120', '110×70', '120×70', '130×70', '140×70', '150×70', '160×70', '170×70', '180×80', '120×90'], colors: ['nikel'], text: 'To‘g‘ri burchakli duga — to‘rtburchak vannalar uchun.' },
-    { slug: 'd-parus', name: 'Parus', steel: '304 SUS', sizes: ['120×90', '130×90', '150×100', '160×100', '165×100'], colors: ['nikel'], text: 'Asimmetrik "parus" vannalar shakliga moslangan duga.' },
+    { slug: 'd-aval', name: 'Aval', steel: '304 SUS', sizes: ['80×80', '90×90', '100×100', '110×110', '120×120', '130×130', '140×140', '150×150'], colors: ALL, text: 'Burchak vannalar uchun silliq yoysimon duga.' },
+    { slug: 'd-ugil', name: 'Burchakli (L)', steel: '304 SUS', sizes: ['80×80', '100×100', '120×120', '110×70', '120×70', '130×70', '140×70', '150×70', '160×70', '170×70', '180×80', '120×90'], colors: ALL, text: 'To‘g‘ri burchakli duga — to‘rtburchak vannalar uchun.' },
+    { slug: 'd-parus', name: 'Parus', steel: '304 SUS', sizes: ['120×90', '130×90', '150×100', '160×100', '165×100'], colors: ALL, text: 'Asimmetrik "parus" vannalar shakliga moslangan duga.' },
   ],
 };
 // Har bir model va rangda bor o'lchamlar (img/p va img/s dagi rasmlar shu ro'yxat bo'yicha)
@@ -71,6 +70,8 @@ for (const colors of Object.values(AVAIL)) {
     if (!colors[c].length) delete colors[c];
   }
 }
+// Dugalar 4 xil rangda (2026-12-16): Qora, Mokriy, Mat Gold rasmlari Nikel bilan bir xil o'lchamlarda
+['d-aval', 'd-ugil', 'd-parus'].forEach((d) => ALL.forEach((c) => { AVAIL[d][c] = AVAIL[d].nikel; }));
 const CAT = { suvli: 'Suvli sushilka', elektr: 'Elektr sushilka', duga: 'Vanna dugasi' };
 
 const I = {
@@ -91,7 +92,7 @@ const I = {
 const icon = (n) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
 const qr = (text, level = 'M') => { const q = qrcode(0, level); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); };
 // Rasmlar yangilanganda IMG_V ni o'zgartiring — brauzer eski nusxani ko'rsatmasin
-const IMG_V = '20261216n3';
+const IMG_V = '20261216c4';
 const img = (src, alt, cls = '') => `<img class="${cls}" src="img/${src}.webp?v=${IMG_V}" alt="${alt}" loading="lazy" draggable="false">`;
 
 // ---- Sahifa shablonlari ----
@@ -196,7 +197,7 @@ function product(key, p) {
     else specPage(`${p.slug}-${first}-${last}`, p.name, p.slug, sw);
     return;
   }
-  const chips = [p.alt ? null : p.steel, key === 'duga' ? 'Vanna uchun' : `Eni ${p.eni} sm`, key === 'duga' ? 'Istalgan rang' : p.colors.length > 1 ? `${p.colors.length} xil rang` : 'Nikel', `${all.length} o‘lcham`, 'Zanglamaydi'].filter(Boolean);
+  const chips = [p.alt ? null : p.steel, key === 'duga' ? 'Vanna uchun' : `Eni ${p.eni} sm`, p.colors.length > 1 ? `${p.colors.length} xil rang` : 'Nikel', `${all.length} o‘lcham`, 'Zanglamaydi'].filter(Boolean);
   // Qorong'i reklama uslubi: chapda sarlavha, o'ngda katta mahsulot, pastda bosiladigan o'lcham kartalari
   add(`
     <div class="nx-head"><img class="nx-logo" src="img/logo-light.webp" alt="BUSH"><div class="nx-kick">${CAT[key]}</div></div>
@@ -295,7 +296,7 @@ function adCustom() {
     <p class="ad-p dark">Kerakli o‘lchamni yuboring — ustamiz tekshirib, narxini aytadi.</p>
     <!-- O'lcham chiziqlari rasm qutisiga bog'langan: rasm qanday bo'lsa ham bo'yi chapda, eni pastda turadi -->
     <div class="cu-stage"><div class="cu-box">
-      ${img('tortburchak-nikel', 'To‘rtburchak sushilka', 'cu-img')}
+      ${img('kvadrat-nikel', 'Kvadrat sushilka', 'cu-img')}
       <span class="cu-h" aria-hidden="true"><b>? sm</b></span>
       <span class="cu-w" aria-hidden="true"><b>? sm</b></span>
     </div></div>
@@ -324,12 +325,12 @@ function adPartner() {
 // har o'lchamga alohida varaq (img/s/m-nikel-52x46 …): chap betda o'lcham almashsa, bu varaq ham almashadi
 const mPage = () => specPage('m-nikel-78x46', 'M shakl', 'm');
 // M uchun mahsulot sahifasi (chap) — dugalardagidek: "Istalgan rangga bo'yab beramiz", o'lchamlar 52/67/78 × 46
-AVAIL.m = { nikel: ['52x46', '67x46', '78x46'] };
+AVAIL.m = Object.fromEntries(ALL.map((c) => [c, ['52x46', '67x46', '78x46']])); // M ham 4 xil rangda
 function mProduct() {
   if (window.SW_ODD) return pages.length;
   const sizes = AVAIL.m.nikel, size = '78x46';
-  const paint = `<div class="paint"><span class="paint-dots">${ALL.map((c) => `<i style="background:${COLORS[c][1]}"></i>`).join('')}<i class="more">+</i></span><span><b>Istalgan rangga bo‘yab beramiz</b>Nikel, Qora, Mokriy, Mat Gold yoki o‘zingiz xohlagan rang</span></div>`;
-  const chips = ['304 SUS', 'Eni 46 sm', 'Istalgan rang', `${sizes.length} o‘lcham`, 'Zanglamaydi'];
+  const paint = `<div class="sw" data-for="m" role="group" aria-label="Rang tanlash">${ALL.map((c) => `<button class="${c === 'nikel' ? 'on' : ''}" data-color="${c}" style="--c:${COLORS[c][1]};--img:url(img/sw/${c}.png?v=${IMG_V})" title="${COLORS[c][0]}"><i></i><span>${COLORS[c][0]}</span></button>`).join('')}</div>`;
+  const chips = ['304 SUS', 'Eni 46 sm', '4 xil rang', `${sizes.length} o‘lcham`, 'Zanglamaydi'];
   return add(`
     <div class="nx-head"><img class="nx-logo" src="img/logo-light.webp" alt="BUSH"><div class="nx-kick">${CAT.suvli}</div></div>
     <div class="nx-num">${String(++productNo).padStart(2, '0')}</div>
