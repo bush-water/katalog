@@ -491,7 +491,9 @@ function showVariant(page, s) {
   pic.src = `img/p/${file}.webp?v=${IMG_V}`;
   // Sushilka bo'yi rasmda ham sezilsin: 40 sm pastroq, 100 sm to'liq balandlikda (dugalarda emas)
   // M: 52 sm eng baland, 78 sm eng past (100%, 81%, 67%) — eni hammasida bir xil (46 sm)
-  pic.style.maxHeight = s.slug.startsWith('d-') ? '' : s.slug === 'm' ? `${100 * (130 - parseInt(s.size, 10)) / 78}%` : `${55 + 0.45 * parseInt(s.size, 10)}%`;
+  // Kvadrat (suvli va elektr) bo'yiga juda katta ko'rinardi — 15% kichikroq
+  const k = /kvadrat$/.test(s.slug) ? 0.85 : 1;
+  pic.style.maxHeight = s.slug.startsWith('d-') ? '' : s.slug === 'm' ? `${100 * (130 - parseInt(s.size, 10)) / 78}%` : `${k * (55 + 0.45 * parseInt(s.size, 10))}%`;
   document.querySelectorAll(`.sw[data-for="${s.base}"] button`).forEach((b) => {
     b.disabled = !colors[b.dataset.color];
     b.classList.toggle('on', b.dataset.color === s.color);
