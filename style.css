@@ -391,11 +391,14 @@ body::after { background: rgba(247,196,31,.12); }
 .ord .qr-box span { font-size: 2.2cqw; }
 .ord .qr-box b { font-size: 2.6cqw; }
 .ct-kick { margin-top: 3cqw; }
+/* "Bizni tanlaganingizdan xursandmiz!" — ikki qatorda, ikkinchi qator oltinrang kursiv */
+.order .ct-h { font-size: 5.4cqw; line-height: 1.12; }
+.order .ct-h em { display: block; font-size: 1.12em; }
 .order .lead { font-size: 2.6cqw; margin: -.8cqw 0 2cqw; }
 /* Bitta katta QR, o'rtada */
 /* padding = QR atrofidagi oq hoshiya: kamera o'qishi uchun kamida 4 katakcha bo'lishi kerak */
 /* A4 dan kalta betlarda (160×200, 60×70) QR pastki qatorga tushib kesilmasin — kenglik bet balandligiga qarab kichrayadi */
-.ct-one { width: min(56cqw, 100cqh - 80cqw); margin: 0 auto; padding: 4.4cqw; border-radius: 3cqw; border: 1px solid var(--line); border-top: .9cqw solid var(--gold); box-shadow: 0 .8cqw 2cqw rgba(19,35,91,.07); }
+.ct-one { width: min(52cqw, 100cqh - 86cqw); margin: 0 auto; padding: 4.4cqw; border-radius: 3cqw; border: 1px solid var(--line); border-top: .9cqw solid var(--gold); box-shadow: 0 .8cqw 2cqw rgba(19,35,91,.07); }
 /* Sushilka rasmi o'ng chetga yopishadi va sarlavhaga tegmaydi */
 .pp-stage.nx-stage:not(.duga) { justify-content: flex-end; }
 .nx-stage:not(.duga) .pp-img { max-width: 82%; }

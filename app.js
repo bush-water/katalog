@@ -363,7 +363,7 @@ function adOrder() {
     </div>
     <!-- Aloqa: bitta katta QR — barcha kontaktlar (CONTACT_QR) -->
     <div class="kick ct-kick">Aloqa</div>
-    <h2 class="h2">Biz bilan <em>bog‘laning</em></h2>
+    <h2 class="h2 ct-h">Bizni tanlaganingizdan <em>xursandmiz!</em></h2>
     <p class="lead">QR-kod orqali biz bilan bog‘laning va barcha ma’lumotlarga ega bo‘ling.</p>
     <div class="qr ct-one">${qr(CONTACT_QR, CONTACT_URL ? 'M' : 'L')}</div>    ${foot('Buyurtma va aloqa')}`, 'paper order');
 }
