@@ -4,6 +4,8 @@ const SITE = 'https://buy.bushwater.uz';
 const PHONES = ['+998 94 622 44 44', '+998 99 632 44 44'];
 // Nostandart o'lcham buyurtmalari uchun alohida raqam (faqat "Nostandart o'lcham" sahifasida)
 const CUSTOM_PHONE = '+998 99 807 74 77';
+// Aloqa sahifasida katta QR ostida: "Taklif uchun" raqamlari
+const OFFER_PHONES = ['+998 93 395 53 55', '+998 99 807 74 77', '+998 93 343 00 08'];
 // #aloqa bilan ochilsa — aloqa oynasi chiqadi (kitob keyin manzildagi #raqamni almashtiradi, shuning uchun oldindan eslanadi)
 const OPEN_CONTACT = location.hash === '#aloqa';
 // Aloqa kontaktlari: [ikonka, nomi, manzil, havola, rang]
@@ -365,7 +367,8 @@ function adOrder() {
     <div class="kick ct-kick">Aloqa</div>
     <h2 class="h2 ct-h">Bizni tanlaganingizdan <em>xursandmiz!</em></h2>
     <p class="lead">QR-kod orqali biz bilan bog‘laning va barcha ma’lumotlarga ega bo‘ling.</p>
-    <div class="qr ct-one">${qr(CONTACT_QR, CONTACT_URL ? 'M' : 'L')}</div>    ${foot('Buyurtma va aloqa')}`, 'paper order');
+    <div class="qr ct-one">${qr(CONTACT_QR, CONTACT_URL ? 'M' : 'L')}</div>
+    <div class="ct-offer">${icon('phone')}<div><span>Taklif uchun</span><p>${OFFER_PHONES.map((p) => `<a href="tel:${p.replace(/\s/g, '')}">${p.replace('+998 ', '')}</a>`).join('')}</p></div></div>    ${foot('Buyurtma va aloqa')}`, 'paper order');
 }
 
 function back() {

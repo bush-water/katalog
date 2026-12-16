@@ -398,7 +398,7 @@ body::after { background: rgba(247,196,31,.12); }
 /* Bitta katta QR, o'rtada */
 /* padding = QR atrofidagi oq hoshiya: kamera o'qishi uchun kamida 4 katakcha bo'lishi kerak */
 /* A4 dan kalta betlarda (160×200, 60×70) QR pastki qatorga tushib kesilmasin — kenglik bet balandligiga qarab kichrayadi */
-.ct-one { width: min(52cqw, 100cqh - 86cqw); margin: 0 auto; padding: 4.4cqw; border-radius: 3cqw; border: 1px solid var(--line); border-top: .9cqw solid var(--gold); box-shadow: 0 .8cqw 2cqw rgba(19,35,91,.07); }
+.ct-one { width: min(44cqw, 100cqh - 104cqw); margin: 0 auto; padding: 4.4cqw; border-radius: 3cqw; border: 1px solid var(--line); border-top: .9cqw solid var(--gold); box-shadow: 0 .8cqw 2cqw rgba(19,35,91,.07); }
 /* Sushilka rasmi o'ng chetga yopishadi va sarlavhaga tegmaydi */
 .pp-stage.nx-stage:not(.duga) { justify-content: flex-end; }
 .nx-stage:not(.duga) .pp-img { max-width: 82%; }
@@ -696,3 +696,10 @@ body::after { background: rgba(247,196,31,.12); }
 .lb img { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 18px 30px rgba(0,0,0,.45)); }
 .lb-x { position: absolute; top: 12px; right: 12px; width: 42px; height: 42px; border-radius: 50%; background: #fff; color: var(--navy); font-size: 18px; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
 @keyframes lbIn { from { opacity: 0; } }
+
+/* Aloqa: katta QR ostida "Taklif uchun" raqamlari */
+.ct-offer { display: flex; align-items: center; gap: 2.4cqw; width: fit-content; margin: 2.4cqw auto 0; padding: 1.8cqw 3.4cqw 1.8cqw 1.8cqw; border-radius: 99px; background: var(--navy); color: #fff; box-shadow: 0 .8cqw 2cqw rgba(19,35,91,.15); }
+.ct-offer > .ic { width: 7cqw; height: 7cqw; padding: 1.7cqw; border-radius: 50%; background: var(--yellow); color: var(--navy-2); flex: none; }
+.ct-offer span { display: block; font-size: 2.1cqw; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--yellow); margin-bottom: .4cqw; }
+.ct-offer p { display: flex; flex-wrap: wrap; gap: .4cqw 2.6cqw; margin: 0; }
+.ct-offer a { font-size: 3cqw; font-weight: 800; color: #fff; text-decoration: none; white-space: nowrap; }
