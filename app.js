@@ -296,7 +296,7 @@ function adCustom() {
     <p class="ad-p dark">Kerakli o‘lchamni yuboring — ustamiz tekshirib, narxini aytadi.</p>
     <!-- O'lcham chiziqlari rasm qutisiga bog'langan: rasm qanday bo'lsa ham bo'yi chapda, eni pastda turadi -->
     <div class="cu-stage"><div class="cu-box">
-      ${img('kvadrat-nikel', 'Kvadrat sushilka', 'cu-img')}
+      ${img('dumaloq-nikel', 'Dumaloq sushilka', 'cu-img')}
       <span class="cu-h" aria-hidden="true"><b>? sm</b></span>
       <span class="cu-w" aria-hidden="true"><b>? sm</b></span>
     </div></div>
