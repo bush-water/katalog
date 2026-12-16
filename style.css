@@ -705,3 +705,10 @@ body::after { background: rgba(247,196,31,.12); }
 .ct-offer span { display: block; font-size: 2.1cqw; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--yellow); margin-bottom: .4cqw; }
 .ct-offer p { display: flex; flex-wrap: wrap; gap: .4cqw 2.6cqw; margin: 0; }
 .ct-offer a { font-size: 3cqw; font-weight: 800; color: #fff; text-decoration: none; white-space: nowrap; }
+
+/* "Istalgan rangga bo'yab beramiz" (duga va M): yashil karta, sariq yozuv — o'lcham varaqlaridagi qutilar bilan bir xil */
+.paint { background: linear-gradient(100deg, #1b4430, #24563d); border-color: #ffd43b; box-shadow: 0 .8cqw 2cqw rgba(27,68,48,.25); }
+.paint b { color: #ffe066; }
+.paint > span:last-child { color: #f3ecc8; }
+.paint-dots i { border-color: #fff6d6; }
+.paint-dots .more { background: #ffd43b; color: #1b4430; }
