@@ -312,6 +312,8 @@ body::after { right: -25vmax; bottom: -30vmax; background: rgba(247,196,31,.16);
 .nx .st span { color: rgba(255,255,255,.5); }
 .pp-stage.nx-stage { position: absolute; right: 1cqw; top: 11cqw; width: 50%; height: 58cqw; margin: 0; padding: 0; border-radius: 0; overflow: visible; background: radial-gradient(closest-side, rgba(90,130,255,.28), transparent); box-shadow: none; }
 .nx-stage .pp-img { filter: drop-shadow(0 3cqw 3cqw rgba(0,0,0,.55)); }
+/* M shakl: qora soya yo'q */
+.nx-stage[data-slug="m"] .pp-img { filter: none; }
 .nx-chips { margin-top: auto; display: flex; flex-wrap: wrap; gap: 1.4cqw; position: relative; z-index: 2; }
 .nx-chips span { font-size: 2.3cqw; font-weight: 600; padding: 1cqw 2.3cqw; border-radius: 99px; border: .25cqw solid rgba(255,255,255,.28); color: rgba(255,255,255,.9); }
 .nx .sw { margin: 2.6cqw 0 0; }
