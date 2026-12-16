@@ -494,6 +494,11 @@ function showVariant(page, s) {
   // M: 52 sm eng baland, 78 sm eng past (100%, 81%, 67%) — eni hammasida bir xil (46 sm)
   // Kvadrat (suvli va elektr) bo'yiga juda katta ko'rinardi — 15% kichikroq
   const k = /kvadrat$/.test(s.slug) ? 0.85 : 1;
+  // Dugalar: o'lcham kattalashsa rasm ham kattalashadi (eng kichigi 62%, eng kattasi 100%)
+  if (s.slug.startsWith('d-')) {
+    const ws = sizes.map((z) => parseInt(z, 10)), lo = Math.min(...ws), hi = Math.max(...ws), w = parseInt(s.size, 10);
+    pic.style.maxWidth = `${hi > lo ? 62 + 38 * (w - lo) / (hi - lo) : 100}%`;
+  }
   pic.style.maxHeight = s.slug.startsWith('d-') ? '' : s.slug === 'm' ? `${100 * (130 - parseInt(s.size, 10)) / 78}%` : `${k * (55 + 0.45 * parseInt(s.size, 10))}%`;
   document.querySelectorAll(`.sw[data-for="${s.base}"] button`).forEach((b) => {
     b.disabled = !colors[b.dataset.color];
