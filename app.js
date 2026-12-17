@@ -92,7 +92,7 @@ const I = {
 const icon = (n) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
 const qr = (text, level = 'M') => { const q = qrcode(0, level); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); };
 // Rasmlar yangilanganda IMG_V ni o'zgartiring — brauzer eski nusxani ko'rsatmasin
-const IMG_V = '20261217r10';
+const IMG_V = '20261217r11';
 const img = (src, alt, cls = '') => `<img class="${cls}" src="img/${src}.webp?v=${IMG_V}" alt="${alt}" loading="lazy" draggable="false">`;
 
 // ---- Sahifa shablonlari ----
@@ -495,7 +495,7 @@ function showVariant(page, s) {
   // Kvadrat (suvli va elektr) bo'yiga juda katta ko'rinardi — 15% kichikroq
   const k = /kvadrat$/.test(s.slug) ? 0.85 : 1;
   // Dugalar: o'lcham kattalashsa rasm ham kattalashadi (eng kichigi 62%, eng kattasi 100%)
-  if (s.slug.startsWith('d-')) {
+  if (s.slug === 'd-parus') { // Aval va L: rasm kattalashmaydi, faqat vanna shakli o'zgaradi (rasmlarning o'zida)
     const ws = sizes.map((z) => parseInt(z, 10)), lo = Math.min(...ws), hi = Math.max(...ws), w = parseInt(s.size, 10);
     pic.style.maxWidth = `${hi > lo ? 62 + 38 * (w - lo) / (hi - lo) : 100}%`;
   }
