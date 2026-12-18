@@ -712,25 +712,3 @@ body::after { background: rgba(247,196,31,.12); }
 .paint > span:last-child { color: #f3ecc8; }
 .paint-dots i { border-color: #fff6d6; }
 .paint-dots .more { background: #ffd43b; color: #1b4430; }
-
-/* ---- O'rnatish va parvarish (2026-12-18) ---- */
-.care .lead { margin-bottom: 3cqw; }
-.care-call { display: flex; align-items: center; gap: 3.5cqw; margin-bottom: 7cqw; padding: 3cqw 3.5cqw; border-radius: 3cqw; color: #fff; background: linear-gradient(120deg, #23367a 0%, #101c45 100%); box-shadow: 0 1.6cqw 3.6cqw rgba(16,28,69,.28); }
-.care-call > .ic { flex: none; width: 10cqw; height: 10cqw; padding: 2.5cqw; border-radius: 50%; background: var(--yellow); color: var(--navy-2); }
-.care-call span { display: block; font-size: 2.6cqw; opacity: .8; margin-bottom: .6cqw; }
-.care-call p { display: flex; flex-wrap: wrap; gap: .4cqw 4cqw; }
-.care-call a { font-size: 3.6cqw; font-weight: 800; color: var(--yellow); white-space: nowrap; }
-
-/* ---- Shior sahifasi: «Sifat puldan muhim» ---- */
-.slogan .pg { justify-content: center; padding-bottom: 12cqw; }
-.sl-hex { position: absolute; inset: 0; pointer-events: none; opacity: .5; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97'%3E%3Cpath d='M28 1L55 16.5V47.5L28 63L1 47.5V16.5Z M28 63V97' fill='none' stroke='%23d6b264' stroke-opacity='.18' stroke-width='1'/%3E%3C/svg%3E"); background-size: 14cqw auto; -webkit-mask-image: radial-gradient(ellipse at 50% 45%, transparent 20%, #000 75%); mask-image: radial-gradient(ellipse at 50% 45%, transparent 20%, #000 75%); }
-.sl-logo { position: relative; width: 62cqw; }
-.sl-line { position: relative; display: block; width: 30cqw; height: .3cqw; margin: 9cqw 0 7cqw; background: linear-gradient(90deg, transparent, #e2c06a, transparent); }
-.sl-h { position: relative; white-space: nowrap; font-size: 7.6cqw; line-height: 1.1; font-weight: 900; text-transform: uppercase; letter-spacing: -.01em; }
-.sl-h b { display: inline-block; }
-.sl-h em { font-family: "Playfair Display", serif; font-style: italic; font-weight: 700; text-transform: none; color: #fff; font-size: 1.05em; }
-.sl-foot { position: absolute; left: 0; right: 0; bottom: 10cqw; font-size: 2.6cqw; font-weight: 700; letter-spacing: .4em; text-transform: uppercase; color: #e2c06a; }
-.care .feat b { font-size: 2.85cqw; }
-.care .feat span { font-size: 2.25cqw; }
-.care .feat li { padding: 1.6cqw 2.4cqw; }
-.sl-gap { display: block; height: 16cqw; } /* sariq ramka va chiziq olib tashlandi (2026-12-18) */

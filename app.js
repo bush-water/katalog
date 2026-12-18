@@ -87,7 +87,6 @@ const I = {
   wa: '<path d="M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-4-1z"/><path d="M9 9.5c.5 2 2.5 4 4.5 4.5l1-1.3 2 .8c-.3 1.4-1.4 2-2.5 1.8C11 14.8 9.2 13 8.7 10.5c-.2-1.1.4-2.2 1.8-2.5l.8 2z"/>',
   insta: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/>',
   globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>',
-  sun: '<circle cx="12" cy="12" r="3.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>',
   ruler: '<path d="M3 16L16 3l5 5L8 21z"/><path d="M7 12l2 2M10 9l2 2M13 6l2 2"/>',
 };
 const icon = (n) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
@@ -373,33 +372,6 @@ function adOrder() {
     <div class="ct-offer">${icon('phone')}<div><span>Taklif uchun</span><p>${OFFER_PHONES.map((p) => `<a href="tel:${p.replace(/\s/g, '')}">${p.replace('+998 ', '')}</a>`).join('')}</p></div></div>    ${foot('Buyurtma va aloqa')}`, 'paper order');
 }
 
-// O'rnatish va parvarish (foydalanuvchi namunasi bo'yicha, 2026-12-18)
-function care() {
-  const f = [['sun', 'Suvli — usta ulaydi', 'Isitish yoki issiq suv tizimiga santexnik ulashi tavsiya etiladi.'],
-    ['heat', 'Elektr — rozetkaga', 'Yerga ulangan rozetkadan foydalaning, suv sachramaydigan joyga o‘rnating.'],
-    ['drop', 'Yumshoq mato bilan', 'Iliq sovunli suv va yumshoq mato bilan arting, keyin quruq artib qo‘ying.'],
-    ['shield', 'Abraziv vositasiz', 'Kukun, metall cho‘tka, xlor va kislotali vositalar qoplamani buzadi.'],
-    ['star', 'Elektrni o‘chirib', 'Elektr sushilkani tozalashdan oldin rozetkadan uzing.']];
-  return add(`
-    <div class="kick">Foydali maslahatlar</div>
-    <h2 class="h2">O‘rnatish va <em>parvarish</em></h2>
-    <p class="lead">Bir necha oddiy qoida — sushilka va duga yillar davomida yangidek yaltirab turadi.</p>
-    <ul class="feat">${f.map(([i, t, s]) => `<li>${icon(i)}<div><b>${t}</b><span>${s}</span></div></li>`).join('')}</ul>
-    <div class="care-call">${icon('phone')}<div><span>Savolingiz bormi? Qo‘ng‘iroq qiling</span><p>${PHONES.map((p) => `<a href="tel:${p.replace(/\s/g, '')}">${p}</a>`).join('')}</p></div></div>
-    ${foot('Parvarish')}`, 'paper care');
-}
-
-// Shior sahifasi: «Sifat puldan muhim» — muqova ranglarida (to'q ko'k + oltin)
-function slogan() {
-  return add(`
-    <div class="cv-glow"></div>
-    <div class="sl-hex" aria-hidden="true"></div>
-    <img class="sl-logo" src="img/logo-white.webp" alt="BUSH Water Resistant">
-    <i class="sl-gap"></i>
-    <h2 class="sl-h"><b class="gold-text">Sifat</b> <em>puldan</em> <b class="gold-text">muhim</b></h2>
-    <div class="sl-foot">Sochiq quritgichlar · Dugalar</div>`, 'cover slogan');
-}
-
 function back() {
   add(`
     <div class="cv-glow"></div>
@@ -415,9 +387,9 @@ function back() {
 const full = !window.SW_ODD;
 if (full) {
   cover();
-  slogan(); // shior sahifasi (2026-12-18)
   toc.push(['Biz haqimizda', about()]);
   contentsPage();
+  toc.push(['Yangi kolleksiya: 4 xil rang', adGold()]);
   toc.push(['Suvli sushilkalar', divider('suvli', '01', 'Suvli sushilkalar', 'Isitish tizimiga ulanadi: issiq suv aylanib sochiqni quritadi.')]);
 }
 PRODUCTS.suvli.forEach((p) => product('suvli', p));
@@ -434,11 +406,7 @@ PRODUCTS.duga.forEach((p) => product('duga', p));
 toc.push(['M shaklli sushilka', mProduct()]);
 mPage();
 toc.push(['Po‘lat turlari: 304 va 201', steelPage()]);
-if (full) {
-  toc.push(['O‘rnatish va parvarish', care()]);
-}
 toc.push(['Buyurtma va aloqa', adOrder()]);
-if (full) toc.push(['Yangi kolleksiya: 4 xil rang', adGold()]); // juftliklar surilmasin deb oxirga ko'chirildi (2026-12-18)
 // Kitobda sahifalar soni juft bo'lishi kerak (50×70 da mahsulot sahifalari yo'qligi sababli toq bo'lib qolishi mumkin)
 if (full) {
   if (pages.length % 2 === 0) add('', 'paper');
