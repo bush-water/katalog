@@ -415,9 +415,9 @@ function back() {
 const full = !window.SW_ODD;
 if (full) {
   cover();
-  slogan(); // «Biz haqimizda» o'rniga shior sahifasi (2026-12-18)
+  slogan(); // shior sahifasi (2026-12-18)
+  toc.push(['Biz haqimizda', about()]);
   contentsPage();
-  toc.push(['Yangi kolleksiya: 4 xil rang', adGold()]);
   toc.push(['Suvli sushilkalar', divider('suvli', '01', 'Suvli sushilkalar', 'Isitish tizimiga ulanadi: issiq suv aylanib sochiqni quritadi.')]);
 }
 PRODUCTS.suvli.forEach((p) => product('suvli', p));
@@ -438,7 +438,7 @@ if (full) {
   toc.push(['O‘rnatish va parvarish', care()]);
 }
 toc.push(['Buyurtma va aloqa', adOrder()]);
-if (full) toc.push(['Biz haqimizda', about()]); // bo'sh sahifa o'rniga (2026-12-18)
+if (full) toc.push(['Yangi kolleksiya: 4 xil rang', adGold()]); // juftliklar surilmasin deb oxirga ko'chirildi (2026-12-18)
 // Kitobda sahifalar soni juft bo'lishi kerak (50×70 da mahsulot sahifalari yo'qligi sababli toq bo'lib qolishi mumkin)
 if (full) {
   if (pages.length % 2 === 0) add('', 'paper');
