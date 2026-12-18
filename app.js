@@ -415,7 +415,7 @@ function back() {
 const full = !window.SW_ODD;
 if (full) {
   cover();
-  toc.push(['Biz haqimizda', about()]);
+  slogan(); // «Biz haqimizda» o'rniga shior sahifasi (2026-12-18)
   contentsPage();
   toc.push(['Yangi kolleksiya: 4 xil rang', adGold()]);
   toc.push(['Suvli sushilkalar', divider('suvli', '01', 'Suvli sushilkalar', 'Isitish tizimiga ulanadi: issiq suv aylanib sochiqni quritadi.')]);
@@ -436,7 +436,6 @@ mPage();
 toc.push(['Po‘lat turlari: 304 va 201', steelPage()]);
 if (full) {
   toc.push(['O‘rnatish va parvarish', care()]);
-  slogan();
 }
 toc.push(['Buyurtma va aloqa', adOrder()]);
 // Kitobda sahifalar soni juft bo'lishi kerak (50×70 da mahsulot sahifalari yo'qligi sababli toq bo'lib qolishi mumkin)
