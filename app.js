@@ -438,6 +438,7 @@ if (full) {
   toc.push(['O‘rnatish va parvarish', care()]);
 }
 toc.push(['Buyurtma va aloqa', adOrder()]);
+if (full) toc.push(['Biz haqimizda', about()]); // bo'sh sahifa o'rniga (2026-12-18)
 // Kitobda sahifalar soni juft bo'lishi kerak (50×70 da mahsulot sahifalari yo'qligi sababli toq bo'lib qolishi mumkin)
 if (full) {
   if (pages.length % 2 === 0) add('', 'paper');
