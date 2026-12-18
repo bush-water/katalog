@@ -393,10 +393,9 @@ function care() {
 function slogan() {
   return add(`
     <div class="cv-glow"></div>
-    <div class="cv-frame"></div>
     <div class="sl-hex" aria-hidden="true"></div>
     <img class="sl-logo" src="img/logo-white.webp" alt="BUSH Water Resistant">
-    <i class="sl-line"></i>
+    <i class="sl-gap"></i>
     <h2 class="sl-h"><b class="gold-text">Sifat</b> <em>puldan</em> <b class="gold-text">muhim</b></h2>
     <div class="sl-foot">Sochiq quritgichlar · Dugalar</div>`, 'cover slogan');
 }
